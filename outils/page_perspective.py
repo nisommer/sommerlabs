@@ -284,12 +284,12 @@ MODELE = """<!doctype html>
     <p class="sous">{distingue_sous}</p>
     <div class="forces">
       <article class="force">
-        <div class="vue"><img src="{b}images/{img_alignement}" width="900" height="675" loading="lazy" alt="{f1_alt}"></div>
+        <div class="vue"><img src="{b}images/{img_alignement}" width="900" height="612" loading="lazy" alt="{f1_alt}"></div>
         <h3>{f1_titre}</h3>
         <p>{f1}</p>
       </article>
       <article class="force">
-        <div class="vue"><img src="{b}images/{img_survol}" width="900" height="675" loading="lazy" alt="{f2_alt}"></div>
+        <div class="vue"><img src="{b}images/{img_survol}" width="900" height="612" loading="lazy" alt="{f2_alt}"></div>
         <h3>{f2_titre}</h3>
         <p>{f2}</p>
       </article>
