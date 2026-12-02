@@ -1,0 +1,68 @@
+"""Images de la page Perspective, à partir des captures du simulateur (lieux publics seulement).
+
+Les captures viennent de l'atelier « site » du Mac (outils/mac/atelier.sh du dépôt de l'app) :
+écrans entiers de 1206 × 2622 px. On coupe le bas (ligne de version, boutons), on recadre et on réduit.
+
+    python3 outils/images_perspective.py <dossier des captures> [fr|en]
+
+En anglais, les fichiers prennent le suffixe -en ; une capture absente est sautée.
+"""
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+SORTIE = Path(__file__).resolve().parent.parent / "perspective" / "images"
+
+
+def charger(chemin, bas=0.935):
+    im = Image.open(chemin).convert("RGB")
+    return im.crop((0, 0, im.width, int(im.height * bas)))
+
+
+def proportion(im, y0, r):
+    """Recadre toute la largeur à la proportion largeur / hauteur r, à partir de la fraction y0."""
+    w = im.width
+    h = int(w / r)
+    top = int(im.height * y0)
+    return im.crop((0, top, w, top + h))
+
+
+def bande(im, y0, y1):
+    return im.crop((0, int(im.height * y0), im.width, int(im.height * y1)))
+
+
+def enregistrer(im, nom, largeur, qualite=80):
+    im = im.resize((largeur, round(im.height * largeur / im.width)), Image.LANCZOS)
+    im.save(SORTIE / nom, quality=qualite, optimize=True, progressive=True)
+    print(nom, im.size, (SORTIE / nom).stat().st_size // 1024, "ko")
+
+
+def main():
+    src = Path(sys.argv[1])
+    langue = sys.argv[2] if len(sys.argv) > 2 else "fr"
+    s = "" if langue == "fr" else "-en"
+    c = lambda nom: src / nom.format(l=langue)
+    travaux = [
+        # (capture, fichier, transformation, largeur)
+        ("h-gornergrat-sol-{l}.png", "perspective-accueil", lambda p: charger(p), 600),
+        ("h-niesen-sol-{l}.png", "perspective-alignement", lambda p: proportion(charger(p), 0.385, 4 / 3), 900),
+        ("cadres/{l}j-38.png", "perspective-survol-massif", lambda p: proportion(charger(p, 0.89), 0.355, 4 / 3), 900),
+        ("cadres/{l}m-9.png", "perspective-zone", lambda p: bande(charger(p, 1.0), 0.28, 0.905), 700),
+        ("h-gurten-sol-{l}.png", "perspective-camera", lambda p: charger(p), 600),
+        ("h-chasseral-sol-{l}.png", "perspective-photo", lambda p: charger(p), 600),
+        ("h-gurten-survol-{l}.png", "perspective-monter", lambda p: charger(p), 600),
+        ("h-gurten-sol-{l}.png", "perspective-monter-sol", lambda p: charger(p), 300),
+        ("h-gurten-cretes-{l}.png", "perspective-monter-mi", lambda p: charger(p), 300),
+        ("h-gurten-survol-{l}.png", "perspective-monter-haut", lambda p: charger(p), 300),
+    ]
+    for capture, nom, f, largeur in travaux:
+        chemin = c(capture.replace("{l}j", "hj" if langue == "fr" else "ej").replace("{l}m", "hm" if langue == "fr" else "em"))
+        if not chemin.exists():
+            print("absente :", chemin.name)
+            continue
+        enregistrer(f(chemin), f"{nom}{s}.jpg", largeur)
+
+
+if __name__ == "__main__":
+    main()

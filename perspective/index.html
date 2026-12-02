@@ -1,892 +1,180 @@
-<!DOCTYPE html>
-<html class="staticrypt-html">
-    <head>
-        <meta charset="utf-8" />
-        <title>Sommer Labs</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-        <!-- do not cache this page -->
-        <meta http-equiv="cache-control" content="max-age=0" />
-        <meta http-equiv="cache-control" content="no-cache" />
-        <meta http-equiv="expires" content="0" />
-        <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-        <meta http-equiv="pragma" content="no-cache" />
-
-        <style>
-            .staticrypt-hr {
-                margin-top: 20px;
-                margin-bottom: 20px;
-                border: 0;
-                border-top: 1px solid #eee;
-            }
-
-            .staticrypt-page {
-                width: 360px;
-                padding: 8% 0 0;
-                margin: auto;
-                box-sizing: border-box;
-            }
-
-            .staticrypt-form {
-                position: relative;
-                z-index: 1;
-                background: #ffffff;
-                max-width: 360px;
-                margin: 0 auto 100px;
-                padding: 45px;
-                text-align: center;
-                box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
-            }
-
-            .staticrypt-form input[type="password"],
-            input[type="text"] {
-                background: inherit;
-                border: 0;
-                box-sizing: border-box; /* This ensures padding is included in the total width */
-                font-size: 14px;
-                outline: 0;
-                padding: 15px 30px 15px 15px; /* Adjust the padding to ensure there is space for the icon */
-                width: 100%;
-            }
-
-            .staticrypt-password-container {
-                position: relative;
-                outline: 0;
-                background: #f2f2f2;
-                width: 100%;
-                border: 0;
-                margin: 0 0 15px;
-                box-sizing: border-box;
-            }
-
-            .staticrypt-toggle-password-visibility {
-                cursor: pointer;
-                height: 20px;
-                opacity: 60%;
-                padding: 13px;
-                position: absolute;
-                right: 0;
-                top: 50%;
-                transform: translateY(-50%);
-                width: 20px;
-            }
-
-            .staticrypt-form .staticrypt-decrypt-button {
-                text-transform: uppercase;
-                outline: 0;
-                background: #2f6f8f;
-                width: 100%;
-                border: 0;
-                padding: 15px;
-                color: #ffffff;
-                font-size: 14px;
-                cursor: pointer;
-            }
-
-            .staticrypt-form .staticrypt-decrypt-button:hover,
-            .staticrypt-form .staticrypt-decrypt-button:active,
-            .staticrypt-form .staticrypt-decrypt-button:focus {
-                background: #2f6f8f;
-                filter: brightness(92%);
-            }
-
-            .staticrypt-html {
-                height: 100%;
-            }
-
-            .staticrypt-body {
-                height: 100%;
-                margin: 0;
-            }
-
-            .staticrypt-content {
-                height: 100%;
-                margin-bottom: 1em;
-                background: #f7f6f2;
-                font-family: "Arial", sans-serif;
-                -webkit-font-smoothing: antialiased;
-                -moz-osx-font-smoothing: grayscale;
-            }
-
-            .staticrypt-instructions {
-                margin-top: -1em;
-                margin-bottom: 1em;
-            }
-
-            .staticrypt-title {
-                font-size: 1.5em;
-            }
-
-            label.staticrypt-remember {
-                display: flex;
-                align-items: center;
-                margin-bottom: 1em;
-            }
-
-            .staticrypt-remember input[type="checkbox"] {
-                transform: scale(1.5);
-                margin-right: 1em;
-            }
-
-            .hidden {
-                display: none !important;
-            }
-
-            .staticrypt-spinner-container {
-                height: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .staticrypt-spinner {
-                display: inline-block;
-                width: 2rem;
-                height: 2rem;
-                vertical-align: text-bottom;
-                border: 0.25em solid gray;
-                border-right-color: transparent;
-                border-radius: 50%;
-                -webkit-animation: spinner-border 0.75s linear infinite;
-                animation: spinner-border 0.75s linear infinite;
-                animation-duration: 0.75s;
-                animation-timing-function: linear;
-                animation-delay: 0s;
-                animation-iteration-count: infinite;
-                animation-direction: normal;
-                animation-fill-mode: none;
-                animation-play-state: running;
-                animation-name: spinner-border;
-            }
-
-            @keyframes spinner-border {
-                100% {
-                    transform: rotate(360deg);
-                }
-            }
-
-            @media screen and (-webkit-min-device-pixel-ratio: 0) {
-                .staticrypt-form input[type="password"],
-                input[type="text"] {
-                    font-size: 16px;
-                }
-            }
-        </style>
-    </head>
-
-    <body class="staticrypt-body">
-        <div id="staticrypt_loading" class="staticrypt-spinner-container">
-            <div class="staticrypt-spinner"></div>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perspective · le nom de chaque sommet, là où il est · Sommer Labs</title>
+<meta name="description" content="Levez l&#x27;iPhone vers les montagnes : Perspective reconnaît le relief et inscrit le nom de chaque sommet sur l&#x27;image de la caméra. Puis survolez les sommets alentour.">
+<link rel="canonical" href="https://sommerlabs.ch/perspective/">
+<link rel="alternate" hreflang="fr" href="https://sommerlabs.ch/perspective/">
+<link rel="alternate" hreflang="en" href="https://sommerlabs.ch/perspective/en/">
+<link rel="alternate" hreflang="de" href="https://sommerlabs.ch/perspective/de/">
+<link rel="icon" href="images/perspective-icone-256.png">
+<link rel="apple-touch-icon" href="images/perspective-icone-180.png">
+<meta property="og:title" content="Perspective · le nom de chaque sommet, là où il est">
+<meta property="og:description" content="L&#x27;app iPhone qui reconnaît le relief et inscrit le nom des sommets sur l&#x27;image de la caméra. Bientôt sur l&#x27;App Store suisse.">
+<meta property="og:image" content="https://sommerlabs.ch/perspective/images/perspective-survol-massif.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="perspective.css">
+</head>
+<body>
+<!-- Page générée par outils/page_perspective.py : modifier les textes là-bas. -->
+<div class="ciel">
+  <header class="haut">
+    <a class="logo" href="../">Sommer<span>Labs</span></a>
+    <nav class="langues"><a class="langue" href="en/" hreflang="en" lang="en">English</a> · <a class="langue" href="de/" hreflang="de" lang="de">Deutsch</a></nav>
+  </header>
+  <section class="bande" style="padding-top:24px">
+    <div class="large hero">
+      <div>
+        <div class="nom"><img src="images/perspective-icone-256.png" alt=""><b>Perspective</b><span class="pastille">pour iPhone</span></div>
+        <h1>Le nom de chaque sommet, là où il est.</h1>
+        <p class="chapeau">Levez l&#x27;iPhone vers les montagnes : Perspective reconnaît le relief et inscrit le nom de chaque sommet sur l&#x27;image de la caméra. Puis survolez les sommets alentour pour comprendre le paysage.</p>
+        <span class="etat"><i></i>Bientôt sur l&#x27;App Store, d&#x27;abord en Suisse</span>
+        <div class="boutons">
+          <a class="bouton" href="mailto:contact@sommerlabs.ch?subject=Perspective%20%3A%20pr%C3%A9venez-moi%20de%20la%20sortie">Être prévenu de la sortie</a>
+          <a class="bouton clair" href="#gestes">Voir les quatre gestes</a>
         </div>
+      </div>
+      <div class="tel"><img src="images/perspective-accueil.jpg" width="600" height="1219" alt="Écran de Perspective au Gornergrat : le Cervin et ses voisins, chacun avec son nom et son altitude"></div>
+    </div>
+  </section>
+</div>
 
-        <div id="staticrypt_content" class="staticrypt-content hidden">
-            <div class="staticrypt-page">
-                <div class="staticrypt-form">
-                    <div class="staticrypt-instructions">
-                        <p class="staticrypt-title">Sommer Labs</p>
-                        <p>Site en préparation. Entrez le mot de passe pour continuer.</p>
-                    </div>
-
-                    <hr class="staticrypt-hr" />
-
-                    <form id="staticrypt-form" action="#" method="post">
-                        <div class="staticrypt-password-container">
-                            <input
-                                id="staticrypt-password"
-                                type="password"
-                                name="password"
-                                placeholder="Mot de passe"
-                                autofocus
-                            />
-
-                            <img
-                                class="staticrypt-toggle-password-visibility"
-                                alt="Show password"
-                                title="Show password"
-                                src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTM4LjggNS4xQzI4LjQtMy4xIDEzLjMtMS4yIDUuMSA5LjJTLTEuMiAzNC43IDkuMiA0Mi45bDU5MiA0NjRjMTAuNCA4LjIgMjUuNSA2LjMgMzMuNy00LjFzNi4zLTI1LjUtNC4xLTMzLjdMNTI1LjYgMzg2LjdjMzkuNi00MC42IDY2LjQtODYuMSA3OS45LTExOC40YzMuMy03LjkgMy4zLTE2LjcgMC0yNC42Yy0xNC45LTM1LjctNDYuMi04Ny43LTkzLTEzMS4xQzQ2NS41IDY4LjggNDAwLjggMzIgMzIwIDMyYy02OC4yIDAtMTI1IDI2LjMtMTY5LjMgNjAuOEwzOC44IDUuMXpNMjIzLjEgMTQ5LjVDMjQ4LjYgMTI2LjIgMjgyLjcgMTEyIDMyMCAxMTJjNzkuNSAwIDE0NCA2NC41IDE0NCAxNDRjMCAyNC45LTYuMyA0OC4zLTE3LjQgNjguN0w0MDggMjk0LjVjOC40LTE5LjMgMTAuNi00MS40IDQuOC02My4zYy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM2MwIDEwLjItMi40IDE5LjgtNi42IDI4LjNsLTkwLjMtNzAuOHpNMzczIDM4OS45Yy0xNi40IDYuNS0zNC4zIDEwLjEtNTMgMTAuMWMtNzkuNSAwLTE0NC02NC41LTE0NC0xNDRjMC02LjkgLjUtMTMuNiAxLjQtMjAuMkw4My4xIDE2MS41QzYwLjMgMTkxLjIgNDQgMjIwLjggMzQuNSAyNDMuN2MtMy4zIDcuOS0zLjMgMTYuNyAwIDI0LjZjMTQuOSAzNS43IDQ2LjIgODcuNyA5MyAxMzEuMUMxNzQuNSA0NDMuMiAyMzkuMiA0ODAgMzIwIDQ4MGM0Ny44IDAgODkuOS0xMi45IDEyNi4yLTMyLjVMMzczIDM4OS45eiIvPjwvc3ZnPg=="
-                            />
-                        </div>
-
-                        <label id="staticrypt-remember-label" class="staticrypt-remember hidden">
-                            <input id="staticrypt-remember" type="checkbox" name="remember" />
-                            Se souvenir de moi sur cet appareil
-                        </label>
-
-                        <input type="submit" class="staticrypt-decrypt-button" value="Entrer" />
-                    </form>
-                </div>
-            </div>
+<main>
+<section class="bande">
+  <div class="large">
+    <h2>Ce qui la distingue</h2>
+    <p class="sous">Trois raisons de choisir Perspective plutôt qu&#x27;une autre app de sommets.</p>
+    <div class="forces">
+      <article class="force">
+        <div class="vue"><img src="images/perspective-alignement.jpg" width="900" height="675" loading="lazy" alt="Depuis le Niesen : Finsteraarhorn, Mönch, Jungfrau et Aletschhorn nommés au-dessus de leurs sommets"></div>
+        <h3>Un alignement automatique de pointe</h3>
+        <p>Perspective compare en continu les crêtes que filme la caméra au relief en 3D de toute la région, et cale chaque nom sur son sommet, même quand la boussole du téléphone se trompe. Rien à régler à la main.</p>
+      </article>
+      <article class="force">
+        <div class="vue"><img src="images/perspective-survol-massif.jpg" width="900" height="675" loading="lazy" alt="Survol du massif de la Jungfrau : glaciers et sommets nommés vus d&#x27;en haut"></div>
+        <h3>Le survol, pour gagner en perspective</h3>
+        <p>D&#x27;un geste, on quitte le sol et on survole les sommets alentour. On comprend enfin le paysage : quelle crête cache quelle autre, où mène chaque vallée, d&#x27;où l&#x27;on regarde.</p>
+      </article>
+      <article class="force zone">
+        <div class="zone-texte">
+          <h3>Ce que vous voyez, en orange</h3>
+          <p>Depuis votre point, certaines pentes sont en vue, d&#x27;autres restent cachées derrière une crête. Perspective trace la ligne de vue sur tout le relief alentour et colore en orange chaque pente que vous voyez vraiment. Vue d&#x27;en haut, on comprend d&#x27;un coup pourquoi tel sommet se voit et tel autre non.</p>
+          <svg class="coupe" viewBox="0 0 600 262" role="img" aria-label="Coupe du relief : depuis votre point, les pentes en vue sont en orange ; la vallée derrière la crête est cachée">
+            <defs>
+              <pattern id="hachures" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect class="hachure-fond" width="7" height="7"/><line class="hachure" x1="0" y1="0" x2="0" y2="7" stroke-width="2.4"/>
+              </pattern>
+            </defs>
+            <path class="relief" d="M0,176 L70,104 L190,213 L230,208 L280,146 L330,198 L370,208 L520,48 L600,138 L600,262 L0,262 Z"/>
+            <path d="M280,146 L401,175 L370,208 L330,198 Z" fill="url(#hachures)"/>
+            <g class="rayon" stroke-width="1.2">
+              <line x1="70" y1="96" x2="150" y2="177"/>
+              <line x1="70" y1="96" x2="215" y2="210"/>
+              <line x1="70" y1="96" x2="262" y2="168"/>
+              <line x1="70" y1="96" x2="460" y2="112"/>
+              <line x1="70" y1="96" x2="520" y2="48"/>
+            </g>
+            <line class="rasante" x1="70" y1="96" x2="401" y2="175" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <path class="en-vue" d="M70,104 L190,213 L230,208 L280,146" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+            <path class="en-vue" d="M401,175 L520,48" fill="none" stroke-width="7" stroke-linecap="round"/>
+            <path class="cache" d="M280,146 L330,198 L370,208 L401,175" fill="none" stroke-width="3" stroke-linejoin="round"/>
+            <path class="cache" d="M520,48 L600,138" fill="none" stroke-width="3"/>
+            <circle cx="70" cy="96" r="7" fill="#2f7cf6" stroke="#fff" stroke-width="3"/>
+            <text class="t-fort" x="70" y="72" text-anchor="middle">Votre point</text>
+            <text class="t-fort" x="596" y="28" text-anchor="end">Sommet en face</text>
+            <text class="t-orange" x="446" y="90" text-anchor="end">en vue : orange</text>
+            <text class="t-orange" x="24" y="244">en vue : orange</text>
+            <text class="t-doux" x="384" y="248" text-anchor="middle">caché derrière la crête</text>
+            <text class="t-vue" transform="translate(168,114) rotate(13.4)">ligne de vue rasante</text>
+          </svg>
+          <p class="note">Une vue que nous n&#x27;avons trouvée dans aucune autre app de sommets.</p>
         </div>
-
-        <script>
-            // these variables will be filled when generating the file - the template format is 'variable_name'
-            const staticryptInitiator = ((function(){
-  const exports = {};
-  const cryptoEngine = ((function(){
-  const exports = {};
-  const { subtle } = crypto;
-
-const IV_BITS = 16 * 8;
-const HEX_BITS = 4;
-const ENCRYPTION_ALGO = "AES-CBC";
-
-/**
- * Translates between utf8 encoded hexadecimal strings
- * and Uint8Array bytes.
- */
-const HexEncoder = {
-    /**
-     * hex string -> bytes
-     * @param {string} hexString
-     * @returns {Uint8Array}
-     */
-    parse: function (hexString) {
-        if (hexString.length % 2 !== 0) throw "Invalid hexString";
-        const arrayBuffer = new Uint8Array(hexString.length / 2);
-
-        for (let i = 0; i < hexString.length; i += 2) {
-            const byteValue = parseInt(hexString.substring(i, i + 2), 16);
-            if (isNaN(byteValue)) {
-                throw "Invalid hexString";
-            }
-            arrayBuffer[i / 2] = byteValue;
-        }
-        return arrayBuffer;
-    },
-
-    /**
-     * bytes -> hex string
-     * @param {Uint8Array} bytes
-     * @returns {string}
-     */
-    stringify: function (bytes) {
-        const hexBytes = [];
-
-        for (let i = 0; i < bytes.length; ++i) {
-            let byteString = bytes[i].toString(16);
-            if (byteString.length < 2) {
-                byteString = "0" + byteString;
-            }
-            hexBytes.push(byteString);
-        }
-        return hexBytes.join("");
-    },
-};
-
-/**
- * Translates between utf8 strings and Uint8Array bytes.
- */
-const UTF8Encoder = {
-    parse: function (str) {
-        return new TextEncoder().encode(str);
-    },
-
-    stringify: function (bytes) {
-        return new TextDecoder().decode(bytes);
-    },
-};
-
-/**
- * Salt and encrypt a msg with a password.
- */
-async function encrypt(msg, hashedPassword) {
-    // Must be 16 bytes, unpredictable, and preferably cryptographically random. However, it need not be secret.
-    // https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt#parameters
-    const iv = crypto.getRandomValues(new Uint8Array(IV_BITS / 8));
-
-    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["encrypt"]);
-
-    const encrypted = await subtle.encrypt(
-        {
-            name: ENCRYPTION_ALGO,
-            iv: iv,
-        },
-        key,
-        UTF8Encoder.parse(msg)
-    );
-
-    // iv will be 32 hex characters, we prepend it to the ciphertext for use in decryption
-    return HexEncoder.stringify(iv) + HexEncoder.stringify(new Uint8Array(encrypted));
-}
-exports.encrypt = encrypt;
-
-/**
- * Decrypt a salted msg using a password.
- *
- * @param {string} encryptedMsg
- * @param {string} hashedPassword
- * @returns {Promise<string>}
- */
-async function decrypt(encryptedMsg, hashedPassword) {
-    const ivLength = IV_BITS / HEX_BITS;
-    const iv = HexEncoder.parse(encryptedMsg.substring(0, ivLength));
-    const encrypted = encryptedMsg.substring(ivLength);
-
-    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["decrypt"]);
-
-    const outBuffer = await subtle.decrypt(
-        {
-            name: ENCRYPTION_ALGO,
-            iv: iv,
-        },
-        key,
-        HexEncoder.parse(encrypted)
-    );
-
-    return UTF8Encoder.stringify(new Uint8Array(outBuffer));
-}
-exports.decrypt = decrypt;
-
-/**
- * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
- *
- * @param {string} password
- * @param {string} salt
- * @returns {Promise<string>}
- */
-async function hashPassword(password, salt) {
-    // we hash the password in multiple steps, each adding more iterations. This is because we used to allow less
-    // iterations, so for backward compatibility reasons, we need to support going from that to more iterations.
-    let hashedPassword = await hashLegacyRound(password, salt);
-
-    hashedPassword = await hashSecondRound(hashedPassword, salt);
-
-    return hashThirdRound(hashedPassword, salt);
-}
-exports.hashPassword = hashPassword;
-
-/**
- * This hashes the password with 1k iterations. This is a low number, we need this function to support backwards
- * compatibility.
- *
- * @param {string} password
- * @param {string} salt
- * @returns {Promise<string>}
- */
-function hashLegacyRound(password, salt) {
-    return pbkdf2(password, salt, 1000, "SHA-1");
-}
-exports.hashLegacyRound = hashLegacyRound;
-
-/**
- * Add a second round of iterations. This is because we used to use 1k, so for backwards compatibility with
- * remember-me/autodecrypt links, we need to support going from that to more iterations.
- *
- * @param hashedPassword
- * @param salt
- * @returns {Promise<string>}
- */
-function hashSecondRound(hashedPassword, salt) {
-    return pbkdf2(hashedPassword, salt, 14000, "SHA-256");
-}
-exports.hashSecondRound = hashSecondRound;
-
-/**
- * Add a third round of iterations to bring total number to 600k. This is because we used to use 1k, then 15k, so for
- * backwards compatibility with remember-me/autodecrypt links, we need to support going from that to more iterations.
- *
- * @param hashedPassword
- * @param salt
- * @returns {Promise<string>}
- */
-function hashThirdRound(hashedPassword, salt) {
-    return pbkdf2(hashedPassword, salt, 585000, "SHA-256");
-}
-exports.hashThirdRound = hashThirdRound;
-
-/**
- * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
- *
- * @param {string} password
- * @param {string} salt
- * @param {int} iterations
- * @param {string} hashAlgorithm
- * @returns {Promise<string>}
- */
-async function pbkdf2(password, salt, iterations, hashAlgorithm) {
-    const key = await subtle.importKey("raw", UTF8Encoder.parse(password), "PBKDF2", false, ["deriveBits"]);
-
-    const keyBytes = await subtle.deriveBits(
-        {
-            name: "PBKDF2",
-            hash: hashAlgorithm,
-            iterations,
-            salt: UTF8Encoder.parse(salt),
-        },
-        key,
-        256
-    );
-
-    return HexEncoder.stringify(new Uint8Array(keyBytes));
-}
-
-function generateRandomSalt() {
-    const bytes = crypto.getRandomValues(new Uint8Array(128 / 8));
-
-    return HexEncoder.stringify(new Uint8Array(bytes));
-}
-exports.generateRandomSalt = generateRandomSalt;
-
-async function signMessage(hashedPassword, message) {
-    const key = await subtle.importKey(
-        "raw",
-        HexEncoder.parse(hashedPassword),
-        {
-            name: "HMAC",
-            hash: "SHA-256",
-        },
-        false,
-        ["sign"]
-    );
-    const signature = await subtle.sign("HMAC", key, UTF8Encoder.parse(message));
-
-    return HexEncoder.stringify(new Uint8Array(signature));
-}
-exports.signMessage = signMessage;
-
-function getRandomAlphanum() {
-    const possibleCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-    let byteArray;
-    let parsedInt;
-
-    // Keep generating new random bytes until we get a value that falls
-    // within a range that can be evenly divided by possibleCharacters.length
-    do {
-        byteArray = crypto.getRandomValues(new Uint8Array(1));
-        // extract the lowest byte to get an int from 0 to 255 (probably unnecessary, since we're only generating 1 byte)
-        parsedInt = byteArray[0] & 0xff;
-    } while (parsedInt >= 256 - (256 % possibleCharacters.length));
-
-    // Take the modulo of the parsed integer to get a random number between 0 and totalLength - 1
-    const randomIndex = parsedInt % possibleCharacters.length;
-
-    return possibleCharacters[randomIndex];
-}
-
-/**
- * Generate a random string of a given length.
- *
- * @param {int} length
- * @returns {string}
- */
-function generateRandomString(length) {
-    let randomString = "";
-
-    for (let i = 0; i < length; i++) {
-        randomString += getRandomAlphanum();
-    }
-
-    return randomString;
-}
-exports.generateRandomString = generateRandomString;
-
-  return exports;
-})());
-const codec = ((function(){
-  const exports = {};
-  /**
- * Initialize the codec with the provided cryptoEngine - this return functions to encode and decode messages.
- *
- * @param cryptoEngine - the engine to use for encryption / decryption
- */
-function init(cryptoEngine) {
-    const exports = {};
-
-    /**
-     * Top-level function for encoding a message.
-     * Includes password hashing, encryption, and signing.
-     *
-     * @param {string} msg
-     * @param {string} password
-     * @param {string} salt
-     *
-     * @returns {string} The encoded text
-     */
-    async function encode(msg, password, salt) {
-        const hashedPassword = await cryptoEngine.hashPassword(password, salt);
-
-        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
-
-        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
-        // it in localStorage safely, we don't use the clear text password)
-        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
-
-        return hmac + encrypted;
-    }
-    exports.encode = encode;
-
-    /**
-     * Encode using a password that has already been hashed. This is useful to encode multiple messages in a row, that way
-     * we don't need to hash the password multiple times.
-     *
-     * @param {string} msg
-     * @param {string} hashedPassword
-     *
-     * @returns {string} The encoded text
-     */
-    async function encodeWithHashedPassword(msg, hashedPassword) {
-        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
-
-        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
-        // it in localStorage safely, we don't use the clear text password)
-        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
-
-        return hmac + encrypted;
-    }
-    exports.encodeWithHashedPassword = encodeWithHashedPassword;
-
-    /**
-     * Top-level function for decoding a message.
-     * Includes signature check and decryption.
-     *
-     * @param {string} signedMsg
-     * @param {string} hashedPassword
-     * @param {string} salt
-     * @param {int} backwardCompatibleAttempt
-     * @param {string} originalPassword
-     *
-     * @returns {Object} {success: true, decoded: string} | {success: false, message: string}
-     */
-    async function decode(signedMsg, hashedPassword, salt, backwardCompatibleAttempt = 0, originalPassword = "") {
-        const encryptedHMAC = signedMsg.substring(0, 64);
-        const encryptedMsg = signedMsg.substring(64);
-        const decryptedHMAC = await cryptoEngine.signMessage(hashedPassword, encryptedMsg);
-
-        if (decryptedHMAC !== encryptedHMAC) {
-            // we have been raising the number of iterations in the hashing algorithm multiple times, so to support the old
-            // remember-me/autodecrypt links we need to try bringing the old hashes up to speed.
-            originalPassword = originalPassword || hashedPassword;
-            if (backwardCompatibleAttempt === 0) {
-                const updatedHashedPassword = await cryptoEngine.hashThirdRound(originalPassword, salt);
-
-                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
-            }
-            if (backwardCompatibleAttempt === 1) {
-                let updatedHashedPassword = await cryptoEngine.hashSecondRound(originalPassword, salt);
-                updatedHashedPassword = await cryptoEngine.hashThirdRound(updatedHashedPassword, salt);
-
-                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
-            }
-
-            return { success: false, message: "Signature mismatch" };
-        }
-
-        return {
-            success: true,
-            decoded: await cryptoEngine.decrypt(encryptedMsg, hashedPassword),
-        };
-    }
-    exports.decode = decode;
-
-    return exports;
-}
-exports.init = init;
-
-  return exports;
-})());
-const decode = codec.init(cryptoEngine).decode;
-
-/**
- * Initialize the staticrypt module, that exposes functions callbable by the password_template.
- *
- * @param {{
- *  staticryptEncryptedMsgUniqueVariableName: string,
- *  isRememberEnabled: boolean,
- *  rememberDurationInDays: number,
- *  staticryptSaltUniqueVariableName: string,
- * }} staticryptConfig - object of data that is stored on the password_template at encryption time.
- *
- * @param {{
- *  rememberExpirationKey: string,
- *  rememberPassphraseKey: string,
- *  replaceHtmlCallback: function,
- *  clearLocalStorageCallback: function,
- * }} templateConfig - object of data that can be configured by a custom password_template.
- */
-function init(staticryptConfig, templateConfig) {
-    const exports = {};
-
-    /**
-     * Decrypt our encrypted page, replace the whole HTML.
-     *
-     * @param {string} hashedPassword
-     * @returns {Promise<boolean>}
-     */
-    async function decryptAndReplaceHtml(hashedPassword) {
-        const { staticryptEncryptedMsgUniqueVariableName, staticryptSaltUniqueVariableName } = staticryptConfig;
-        const { replaceHtmlCallback } = templateConfig;
-
-        const result = await decode(
-            staticryptEncryptedMsgUniqueVariableName,
-            hashedPassword,
-            staticryptSaltUniqueVariableName
-        );
-        if (!result.success) {
-            return false;
-        }
-        const plainHTML = result.decoded;
-
-        // if the user configured a callback call it, otherwise just replace the whole HTML
-        if (typeof replaceHtmlCallback === "function") {
-            replaceHtmlCallback(plainHTML);
-        } else {
-            document.write(plainHTML);
-            document.close();
-        }
-
-        return true;
-    }
-
-    /**
-     * Attempt to decrypt the page and replace the whole HTML.
-     *
-     * @param {string} password
-     * @param {boolean} isRememberChecked
-     *
-     * @returns {Promise<{isSuccessful: boolean, hashedPassword?: string}>} - we return an object, so that if we want to
-     *   expose more information in the future we can do it without breaking the password_template
-     */
-    async function handleDecryptionOfPage(password, isRememberChecked) {
-        const { staticryptSaltUniqueVariableName } = staticryptConfig;
-
-        // decrypt and replace the whole page
-        const hashedPassword = await cryptoEngine.hashPassword(password, staticryptSaltUniqueVariableName);
-        return handleDecryptionOfPageFromHash(hashedPassword, isRememberChecked);
-    }
-    exports.handleDecryptionOfPage = handleDecryptionOfPage;
-
-    async function handleDecryptionOfPageFromHash(hashedPassword, isRememberChecked) {
-        const { isRememberEnabled, rememberDurationInDays } = staticryptConfig;
-        const { rememberExpirationKey, rememberPassphraseKey } = templateConfig;
-
-        const isDecryptionSuccessful = await decryptAndReplaceHtml(hashedPassword);
-
-        if (!isDecryptionSuccessful) {
-            return {
-                isSuccessful: false,
-                hashedPassword,
-            };
-        }
-
-        // remember the hashedPassword and set its expiration if necessary
-        if (isRememberEnabled && isRememberChecked) {
-            window.localStorage.setItem(rememberPassphraseKey, hashedPassword);
-
-            // set the expiration if the duration isn't 0 (meaning no expiration)
-            if (rememberDurationInDays > 0) {
-                window.localStorage.setItem(
-                    rememberExpirationKey,
-                    (new Date().getTime() + rememberDurationInDays * 24 * 60 * 60 * 1000).toString()
-                );
-            }
-        }
-
-        return {
-            isSuccessful: true,
-            hashedPassword,
-        };
-    }
-    exports.handleDecryptionOfPageFromHash = handleDecryptionOfPageFromHash;
-
-    /**
-     * Clear localstorage from staticrypt related values
-     */
-    function clearLocalStorage() {
-        const { clearLocalStorageCallback, rememberExpirationKey, rememberPassphraseKey } = templateConfig;
-
-        if (typeof clearLocalStorageCallback === "function") {
-            clearLocalStorageCallback();
-        } else {
-            localStorage.removeItem(rememberPassphraseKey);
-            localStorage.removeItem(rememberExpirationKey);
-        }
-    }
-
-    async function handleDecryptOnLoad() {
-        let isSuccessful = await decryptOnLoadFromUrl();
-
-        if (!isSuccessful) {
-            isSuccessful = await decryptOnLoadFromRememberMe();
-        }
-
-        return { isSuccessful };
-    }
-    exports.handleDecryptOnLoad = handleDecryptOnLoad;
-
-    /**
-     * Clear storage if we are logging out
-     *
-     * @returns {boolean} - whether we logged out
-     */
-    function logoutIfNeeded() {
-        const logoutKey = "staticrypt_logout";
-
-        // handle logout through query param
-        const queryParams = new URLSearchParams(window.location.search);
-        if (queryParams.has(logoutKey)) {
-            clearLocalStorage();
-            return true;
-        }
-
-        // handle logout through URL fragment
-        const hash = window.location.hash.substring(1);
-        if (hash.includes(logoutKey)) {
-            clearLocalStorage();
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
-     * To be called on load: check if we want to try to decrypt and replace the HTML with the decrypted content, and
-     * try to do it if needed.
-     *
-     * @returns {Promise<boolean>} true if we derypted and replaced the whole page, false otherwise
-     */
-    async function decryptOnLoadFromRememberMe() {
-        const { rememberDurationInDays } = staticryptConfig;
-        const { rememberExpirationKey, rememberPassphraseKey } = templateConfig;
-
-        // if we are login out, terminate
-        if (logoutIfNeeded()) {
-            return false;
-        }
-
-        // if there is expiration configured, check if we're not beyond the expiration
-        if (rememberDurationInDays && rememberDurationInDays > 0) {
-            const expiration = localStorage.getItem(rememberExpirationKey),
-                isExpired = expiration && new Date().getTime() > parseInt(expiration);
-
-            if (isExpired) {
-                clearLocalStorage();
-                return false;
-            }
-        }
-
-        const hashedPassword = localStorage.getItem(rememberPassphraseKey);
-
-        if (hashedPassword) {
-            // try to decrypt
-            const isDecryptionSuccessful = await decryptAndReplaceHtml(hashedPassword);
-
-            // if the decryption is unsuccessful the password might be wrong - silently clear the saved data and let
-            // the user fill the password form again
-            if (!isDecryptionSuccessful) {
-                clearLocalStorage();
-                return false;
-            }
-
-            return true;
-        }
-
-        return false;
-    }
-
-    async function decryptOnLoadFromUrl() {
-        const passwordKey = "staticrypt_pwd";
-        const rememberMeKey = "remember_me";
-
-        // try to get the password from the query param (for backward compatibility - we now want to avoid this method,
-        // since it sends the hashed password to the server which isn't needed)
-        const queryParams = new URLSearchParams(window.location.search);
-        const hashedPasswordQuery = queryParams.get(passwordKey);
-        const rememberMeQuery = queryParams.get(rememberMeKey);
-
-        const urlFragment = window.location.hash.substring(1);
-        // get the password from the url fragment
-        const hashedPasswordRegexMatch = urlFragment.match(new RegExp(passwordKey + "=([^&]*)"));
-        const hashedPasswordFragment = hashedPasswordRegexMatch ? hashedPasswordRegexMatch[1] : null;
-        const rememberMeFragment = urlFragment.includes(rememberMeKey);
-
-        const hashedPassword = hashedPasswordFragment || hashedPasswordQuery;
-        const rememberMe = rememberMeFragment || rememberMeQuery;
-
-        if (hashedPassword) {
-            return handleDecryptionOfPageFromHash(hashedPassword, rememberMe);
-        }
-
-        return false;
-    }
-
-    return exports;
-}
-exports.init = init;
-
-  return exports;
-})());
-            const templateError = "Bad password!",
-                templateToggleAltShow = "Show password",
-                templateToggleAltHide = "Hide password",
-                isRememberEnabled = true,
-                staticryptConfig = {"staticryptEncryptedMsgUniqueVariableName":"69474eba7776b20edd00379703dda13eb27ff0766fdbe448bf361493fee7d0551af602f7c23f0423095a12e36e1fb0a7d9a9e827ed54d4c450414490f2df7240be9dc1a8565f79b2f3476cec4ffa13cad97580066ce13dbce7e53a09727dafd5ad9898b16885dc37efe95f3790d6d23ca77714899a0f0c4e516ab65cb04ed6fd3250d121a00e9b42ca4b5ac1a785e5fcc173711f92bdd89c3a9fa3df44df2c48625632552b54a936c8297853e9207e7e5de95cc15ce84892429939d0a4543c4d1a1031ca8124299b7bd153d00ced28cfea514fa7793df547c4854f2f64fd765c5b63037dac1e9a1a10437c623dd894fc976f4ebf07545c0bca657bd3a4a90e8134947fadf6195c9d238455307762e1900118ccec21545fe6200517215a2bb080a50c9e1558ebb085222ea54c865c6e4e56f35609de426c609015a9167815c26587f64169183b7ebb672ed59d1f80934c07d0b1541271899d6baa8923bbf3d7eb48a191f62b384a1450d7de07a64d48448a68806adff4abf888f3a6192b4a037ebf471058c35bb5566531c30f529d567ac464d54fae6e6a574e71a7e5bdc17bdf0833825807a86eaf743263a3bfec7f3808cd7b06543b4b8ba946589ce94a2512c574a4a826231427e7009f5ce3ad5b71a2c9df8169321b5a46c29b9792e8e571d9b38f154225b1862662d249ce955be0ae46299e0777b10f3db83793d8922a6139982c944e20d74aef21aba5bd949677e28083e625d5a1fa93e49936a42252957a12133df5283f448dd8b2574886ccd9f074f2a4e3a44c2a1897b731d507051db4f11341abcd8ec9f63eaeba9fc058e11545675610dbcfbfd153f2da6a4fa49c178923c1e8e6d4b20d5b7fe51c8156c883deca586b943aa4b0c64d835c6e8e2920dad931e15fcf5a0e4514913e4697242b6f257819faf4cba58d725a5aa02451e2280f95da297f26da10e8c8153add76e15e4384184609d0ba8a4623936f08d685ded7b537abf31d2548ffd8a8f0b473ef635d10d0a9cbce9e81a6d596a68721dc4ae38ad8a577750031e9caf0982113865d2d88b7c92d977f13922fbde876373ea080606e2d51786284fd1243cfe3f1b08504a2a148be3677c3ebf3a13b657c7ee826da2d156fca727211e9c9f530f57a57de36174bce9cc2aad01b886072d4cd570f8c4677a61ef3ff209483c3cbdc2b87f2485ac2a5207a9baa35b986e87a0f0f5bba54b0d7e49f5a9b8c894320c46dc2da946487ab0507a70532ebd8aae1c2689f3a2c5913ffa1a3791ac07ebf2a7124a2d817bbb49b186db7716f632ff15116d41467a9f608ea41cc53ce3fba895733e1a195673afb8568ceb67a539612954123b88905ef44e8695d6008a0f89c759fd24e58845124193f004e5e3f3f870d9dbb2d438f64ba63d88cfdb24d46c34fe533d1848a0d9813afd476566469564fcf11cfe21be51f30ca80cb6eba23780fad628fd2c5c8d7a33aca46ffb0898653a309c407190faa05ff8d47ea93598f65579a5cca2f46cec1b8a215551cfbdb94e97f31941b2e3324998b5f7edfac045d7386be525487cfe0df06e071a8defc184e7cca24352987efb06985647b14430b255ea0935b826f0e8976e40183633d3a2b3d4ecb7604eefc647bd4257ef18f704be51aa8628813d11d39ca20fcd83fc4f339faf67e5df2b5175248e1ff048aab1edc2bf33029cc01f677b2310df999e2dcea3a687c65b3b37585e94e255df9e632e81c4ccec049814b605d77bf53fcbc44be1eb2fc578538dcf2d1fea6ede3aa0806a243b5889a29b0949fc0ee6a4f3cb1d1954c7d850fd2c441933e9a5748300a7dc8c1c5b19e2c2d54a79001d5e611006ab089490b414093139d3a98e5ec23deb08f86a8e07687dae58268fa77231f81b4648f16e6f6675924d36cf339a18ef14d24b1e1112ff88660e2460ccb06f55d8774be4485b5b10bdbf7a87a066bd720dcac43f3b1d0d9828b59591e82ab02e922a6f8adf1d08990583cb05d8cf12fb3f4666b220861e7b811a1dbd2396a50728d8859caf5feab87f283aea292aded20c514f21b8dcd8af401c12f39e69594911733eadc578a42df7fefe723aeb820b392397d98faf39204809525e805c84a502b6fa9b85e6b5ea961c150ef9788a9134b6b52364317fc41f08608d76135d41ed4b068ba32e721f50bf1ffb2abfa362b8cebe738ec4bdbf8afb7d16b6331b95b7c8d2f270374ea77f6fb3c48e08302da52c7d90e981e68192cd5a90982261cef7aacb9e8f3dcfb5b37c78e00a309040f193604b22d244762552f0608d47a0901da24f85ea037e8400b1a5d32a5d413288ba806fca299b407404b335455ed84185d1f4bc31689feb9717deb94cdb8834de3252dd9c9c7b7f71fee28d4204d8b3de61798f04e65bdc8762aef2bf34c112f5c68fecedbb0e71c1c699c8204f24fd6e368b3d28d11f0d1700e9829d367ecbe3cbf6008293388b465489f8ac658f4c5a30eecd162b79315798d19bf969213e7f0ee7f9975a30129a3ed29a584d40c754d8127b5b48d70e12eb35f04e0918d372d142b3a90a553e9e3f0b2e9894412e04414a66ed2ced1b4975d9084fbda6a2c72acb6d2eeb233723a29ba91bc1d7d7e2aeca1f6ac2f0b6205858458650cb9a0e76d2cfce50215fdaf2975c7893cff816f0c86243e455c01f46cee40df1e1cd4b02cd0af12413579d237c4677bad2876cdfc7b557a816f8e2eb0427439880465a1c603d46457c0e3084b5033734790ac193fcbcc5fe8cc8f04b5258e7258eea6755d4bcc86c47633c1abdf49f2a28a972f07ef41e1899c85ce72147c4b5e6b28c9094bb410371c73cdc78f2e24a5e4fb9d97a23b99041bd393d4ab6d0cce5f4ab359c5ab3ed6be3ecfa167a2baab470c81e19886a7cdf6d182daa087116ea6e63595c8b3f5a1e938e9896ff3c4a28659cd0abeebcf1370eb55b6469c48db42d873b9450cd0b663e3303b4a6052329fe2a766b34ed4feb2055f17c807b51dff8718cf9672ebbd1fe911188575d9892eec4d0d02d22c57e2becd48b908c413092a18d0ac93e93003a8179ab5db3797d8cb6a28e508493255891d6e0499b378bbc9b786d87e659dac5d266d9d9683a5ad782aaf0a3d523575b3418cc762479771149c91f912da8be6f5a0d5d590916cd691769e06e80400c0347be6a7a9b82d8e3fc45a0a7dd6e2d7f740456d0ab656dd8ea34c7c44bb67508d71ef204f2c6a4b9ecaa049ab53df54c821432c4ae5161e0c0ed171ab9f6a09de4cc2163c809467f84aad28745e04ea4b4b3754ea593d8db3d9b6209fa473c5147b72d709e9e0f5b3354d0cc278794c3d39f9b14167c881a905ef8f6a5a62f29eee7087b88c902a6faf5d84b31e557a9810d335438bd7b88b0d85501180f84f86337b6d6e977d04f8f1b093408961511aa2e265e7eff1ce78413c835c432215d467c075ddfc1f61dd5fb92cc2ddbb1d4843b3b9e5986a94f16793e9f9dbdd745e78e4f6e21861d2aa58e349206a27e10b91dcd005fd723675888416498cd5d1b64825db5d6b021e27b8407e134b9a694c16311977c15f2ced17bf679b06bdaa2cffd42367a3663543a97c75291b736840be38e85b72d869b959ed341375713ed130fa21f914d25ef2071efd9e7825d01ff5e8e41954a6bab27d73c75646eb19167676b25fd7f1b9b2700a51fd4ecf30156230bbb8a4647874398a7886deb68f54d87e7f70ea22626ecf4c19a4039aa7bc262475de9d7ea04a19b4763841e2558c35638e71af152ed48d5c6829e3641d67289fa28d163034e7a4c646c2be5c48cde03016a7f6b2f9c52366a570e599e3535a6f69a50c9c2b1c410b4cf97f824cc6458c755e2d12a1107ce2e1afab02851b7c067031a6458a79340d9a81eed129761ca57466cf40a74410256846f93e72706e910b770825af4fc75a69ff305d076d8feba80658747e6606a1b093ae542f2c65d8536d900ce24b5671054ab4086a38168afbb22154556dd9ed78ac6055dd1ff6eaa01bb203dda7fd50f66b8a48afd6545c2a961d6ecde7255246596339d953904f94357ed37ff2eed078ee7b272a3f81557dbd310fa742ab2a63469b41fc91c637810b703d29f6c7345f499b96d8a4f0edf26ccf09c1beec5fabb76f85db9922ed79d2393f27c68bceb26baeaca9d5ce47c5a7704acc6e1180be2cb9de8e90a2d60c5fa071c903491e82206d59e0bfa4ecdecfcd26a530a2bd0b68244b3fffdd9e34c7b83ef020c281470a1acbfaf269965096e03fc362efc5acfaf49c66d3d89cad2ec880452f84c8ff5a87683aeea254fca7c13a3198e33b7c29dd9a98a1b6c0398bfe8cb467ef37acb71c1c7af8162e7bb0136796f9e342d338a54c5960b3e16c17f341cb383ea0a88c6aea0b38cc0ed7af779dc9d2c82c32ee066865ff0aa2a15342e672a8deec747b537a7d301613ca8d777e4b82083799b43c80b987227ecd5830cea2f0b0c140970f84fb867cab4475bb4b68ed43d609bbe2b7bad0ae5338ab86e5a09028afb1084dd0a13a96b09aba8f83220d3877d7da9095257b09df03bed8a866b9c05af0acb433e3c51ca553cc849ba474495defa46caa93f55ff0e1c020085eeeab09a4e6d61ca4cc3273df581b13ed3e8cd43872dca51d0c0f6abd5669f0ace47ee0cc20717865543ac8c70518e1c9ecf399eea7396580cc1be97e7ff94add42320328371549968abd27efd89581cce6a035c39d7636768e9eed93735b3c992a0ea06aef1b33c0dc88fc8f3e16d62d71f894deba7e08a71e043ee105a0b99be2216c3c1631ceb6f452e52a661508947e64894e8c85d009acf57ac8150424d60dea1866350d7bf8196bfb2787b261fa9d3a65776b72a0f5df1a3750aa1417ac2d39d4c6fa8c743800a6f8b62f93d583dd2fbba3f89ec6933098dbb5856283828796c1568909ee587c95ea85930fcaba8089f6bf4898c8f584b680549059296d0fc64fdaff1258bbe52d670752a0a7a1f04a127cc289dbc4575ce23949836890668e8cdac383cbb419aa8ac5ef10e84107b6d9555e2cc0f1f4ee9baf5aae116a27ca9f7a12c83c8dcf332e349f1c8b1ee09b559ac19c9e72072f5ed3a8f0e32db41413a83c133c2ef1b2d1d3ccea7b90fcc2b75fb6a4c968e206137d461322592f0bddffd16410c983d1f0bad7213ad8da092a39d025988ada01f4037de9811339588e62ac9d868b3206bf6377c78ba6d67ab8a9aedf17129b81cf24065cecb6245b237f92d290d81cbc3e02b327cdecab85e38e522d93aa0ee61a65a1f832cdcd0ee5d94746c891a8743016aad74bd951a82c8729416169bc181ba7a8d91e3b15ba47e1abc1768364bb216ac1dfe763d388ee15ac86551211a263a147660fc30fdf2a618d8cb831716c1e8e2ec7e735be865fd1124b6f004b858fcf1a310c60ec47c26b20f13de276bca8fef46153d410bcaf30ca5ffb5c7853edc1a4c2adac59275b80bb917fbd50d92d7dd218b84d0e08d03dbce8057d13a84c61d968b4dbae50ce2a96b334d61dca26b89dfea73ce0dd9ca3548e003dfc263f19bec9444c7fb4a6d9d2afd9066d2a5597839f0d8b43b6fc286ed24d09d951be2a9d35b132890126bdd0bf064f48c16f516055d902fd2d60104473e74b26a1544a2453c5","isRememberEnabled":true,"rememberDurationInDays":30,"staticryptSaltUniqueVariableName":"d0da7a855bfd53be9549eb1515b3e5ab"};
-
-            // you can edit these values to customize some of the behavior of StatiCrypt
-            const templateConfig = {
-                rememberExpirationKey: "staticrypt_expiration",
-                rememberPassphraseKey: "staticrypt_passphrase",
-                replaceHtmlCallback: null,
-                clearLocalStorageCallback: null,
-            };
-
-            // init the staticrypt engine
-            const staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
-
-            // try to automatically decrypt on load if there is a saved password
-            window.onload = async function () {
-                const { isSuccessful } = await staticrypt.handleDecryptOnLoad();
-
-                // if we didn't decrypt anything on load, show the password prompt. Otherwise the content has already been
-                // replaced, no need to do anything
-                if (!isSuccessful) {
-                    // hide loading screen
-                    document.getElementById("staticrypt_loading").classList.add("hidden");
-                    document.getElementById("staticrypt_content").classList.remove("hidden");
-                    document.getElementById("staticrypt-password").focus();
-
-                    // show the remember me checkbox
-                    if (isRememberEnabled) {
-                        document.getElementById("staticrypt-remember-label").classList.remove("hidden");
-                    }
-                }
-            };
-
-            // toggle password visibility
-            const toggleIcon = document.querySelector(".staticrypt-toggle-password-visibility");
-            // these two icons are coming from FontAwesome
-            const imgSrcEyeClosed =
-                "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTM4LjggNS4xQzI4LjQtMy4xIDEzLjMtMS4yIDUuMSA5LjJTLTEuMiAzNC43IDkuMiA0Mi45bDU5MiA0NjRjMTAuNCA4LjIgMjUuNSA2LjMgMzMuNy00LjFzNi4zLTI1LjUtNC4xLTMzLjdMNTI1LjYgMzg2LjdjMzkuNi00MC42IDY2LjQtODYuMSA3OS45LTExOC40YzMuMy03LjkgMy4zLTE2LjcgMC0yNC42Yy0xNC45LTM1LjctNDYuMi04Ny43LTkzLTEzMS4xQzQ2NS41IDY4LjggNDAwLjggMzIgMzIwIDMyYy02OC4yIDAtMTI1IDI2LjMtMTY5LjMgNjAuOEwzOC44IDUuMXpNMjIzLjEgMTQ5LjVDMjQ4LjYgMTI2LjIgMjgyLjcgMTEyIDMyMCAxMTJjNzkuNSAwIDE0NCA2NC41IDE0NCAxNDRjMCAyNC45LTYuMyA0OC4zLTE3LjQgNjguN0w0MDggMjk0LjVjOC40LTE5LjMgMTAuNi00MS40IDQuOC02My4zYy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM2MwIDEwLjItMi40IDE5LjgtNi42IDI4LjNsLTkwLjMtNzAuOHpNMzczIDM4OS45Yy0xNi40IDYuNS0zNC4zIDEwLjEtNTMgMTAuMWMtNzkuNSAwLTE0NC02NC41LTE0NC0xNDRjMC02LjkgLjUtMTMuNiAxLjQtMjAuMkw4My4xIDE2MS41QzYwLjMgMTkxLjIgNDQgMjIwLjggMzQuNSAyNDMuN2MtMy4zIDcuOS0zLjMgMTYuNyAwIDI0LjZjMTQuOSAzNS43IDQ2LjIgODcuNyA5MyAxMzEuMUMxNzQuNSA0NDMuMiAyMzkuMiA0ODAgMzIwIDQ4MGM0Ny44IDAgODkuOS0xMi45IDEyNi4yLTMyLjVMMzczIDM4OS45eiIvPjwvc3ZnPg==";
-            const imgSrcEyeOpened =
-                "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTI4OCAzMmMtODAuOCAwLTE0NS41IDM2LjgtMTkyLjYgODAuNkM0OC42IDE1NiAxNy4zIDIwOCAyLjUgMjQzLjdjLTMuMyA3LjktMy4zIDE2LjcgMCAyNC42QzE3LjMgMzA0IDQ4LjYgMzU2IDk1LjQgMzk5LjRDMTQyLjUgNDQzLjIgMjA3LjIgNDgwIDI4OCA0ODBzMTQ1LjUtMzYuOCAxOTIuNi04MC42YzQ2LjgtNDMuNSA3OC4xLTk1LjQgOTMtMTMxLjFjMy4zLTcuOSAzLjMtMTYuNyAwLTI0LjZjLTE0LjktMzUuNy00Ni4yLTg3LjctOTMtMTMxLjFDNDMzLjUgNjguOCAzNjguOCAzMiAyODggMzJ6TTE0NCAyNTZhMTQ0IDE0NCAwIDEgMSAyODggMCAxNDQgMTQ0IDAgMSAxIC0yODggMHptMTQ0LTY0YzAgMzUuMy0yOC43IDY0LTY0IDY0Yy03LjEgMC0xMy45LTEuMi0yMC4zLTMuM2MtNS41LTEuOC0xMS45IDEuNi0xMS43IDcuNGMuMyA2LjkgMS4zIDEzLjggMy4yIDIwLjdjMTMuNyA1MS4yIDY2LjQgODEuNiAxMTcuNiA2Ny45czgxLjYtNjYuNCA2Ny45LTExNy42Yy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM3oiLz48L3N2Zz4=";
-            toggleIcon.addEventListener("click", function () {
-                const passwordInput = document.getElementById("staticrypt-password");
-                if (passwordInput.type === "password") {
-                    passwordInput.type = "text";
-                    toggleIcon.src = imgSrcEyeOpened;
-                    toggleIcon.alt = templateToggleAltHide;
-                    toggleIcon.title = templateToggleAltHide;
-                } else {
-                    passwordInput.type = "password";
-                    toggleIcon.src = imgSrcEyeClosed;
-                    toggleIcon.alt = templateToggleAltShow;
-                    toggleIcon.title = templateToggleAltShow;
-                }
-            });
-
-            // handle password form submission
-            document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
-                e.preventDefault();
-
-                const password = document.getElementById("staticrypt-password").value,
-                    isRememberChecked = document.getElementById("staticrypt-remember").checked;
-
-                const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, isRememberChecked);
-
-                if (!isSuccessful) {
-                    alert(templateError);
-                }
-            });
-        </script>
-    </body>
+        <div class="vue zone-vue">
+          <img src="images/perspective-zone.jpg" width="700" height="951" loading="lazy" alt="Le Cervin vu d&#x27;en haut depuis le Gornergrat : les pentes visibles depuis ce point sont colorées en orange">
+          <span class="legende"><span><i></i>en vue depuis votre point</span><span><i class="cache"></i>caché par un relief</span></span>
+        </div>
+      </article>
+    </div>
+    <p class="rien">Et rien qui distrait : pas de publicité, pas de compte à créer. Rien ne quitte le téléphone sans votre geste.</p>
+  </div>
+</section>
+
+<section class="bande" id="gestes" style="padding-top:0">
+  <div class="large">
+    <h2>Quatre gestes</h2>
+    <p class="sous">Sur le terrain, ou depuis le canapé pour préparer une course.</p>
+
+    <div class="parcours">
+      <div>
+        <p class="geste">1 · Lever le téléphone</p>
+        <h3>Chaque sommet nommé sur l&#x27;image</h3>
+        <p>Visez les montagnes avec la caméra : l&#x27;app reconnaît le relief et inscrit chaque nom, avec son altitude, sur le bon sommet.</p>
+        <p class="note">Par temps gris, l&#x27;alignement automatique est encore en bêta.</p>
+      </div>
+      <div class="tel-col petit"><div class="tel"><img src="images/perspective-camera.jpg" width="600" height="1219" loading="lazy" alt="Depuis le Gurten : les sommets des Alpes bernoises nommés au-dessus de l&#x27;horizon"></div></div>
+    </div>
+
+    <div class="parcours">
+      <div>
+        <p class="geste">2 · Prendre une photo</p>
+        <h3>Vos photos, légendées</h3>
+        <p>Prenez une photo, ou choisissez-en une faite en montagne. L&#x27;app retrouve d&#x27;où elle a été prise et y inscrit le nom des sommets, prête à garder ou à partager.</p>
+      </div>
+      <div class="tel-col petit"><div class="tel"><img src="images/perspective-photo.jpg" width="600" height="1219" loading="lazy" alt="Depuis le Chasseral : la chaîne des Alpes nommée au-delà du Plateau"></div></div>
+    </div>
+
+    <div class="parcours">
+      <div>
+        <p class="geste">3 · Monter</p>
+        <h3>Du sol au survol</h3>
+        <p>Faites glisser le curseur au bord de l&#x27;écran : la vue s&#x27;élève au-dessus du paysage. Le panorama reste en haut, tel que vous le voyez, et un trait relie chaque nom à son sommet sur la vue d&#x27;en haut.</p>
+        <div class="trio">
+          <figure><img src="images/perspective-monter-sol.jpg" width="300" height="610" loading="lazy" alt=""><figcaption>Sol</figcaption></figure>
+          <figure><img src="images/perspective-monter-mi.jpg" width="300" height="610" loading="lazy" alt=""><figcaption>À mi-hauteur</figcaption></figure>
+          <figure><img src="images/perspective-monter-haut.jpg" width="300" height="610" loading="lazy" alt=""><figcaption>Survol</figcaption></figure>
+        </div>
+      </div>
+      <div class="tel-col petit"><div class="tel"><img src="images/perspective-monter.jpg" width="600" height="1219" loading="lazy" alt="Écran partagé : en haut le panorama vu du Gurten, en bas la vue d&#x27;en haut sur le lac de Thoune et les Alpes bernoises"></div></div>
+    </div>
+
+    <div class="parcours">
+      <div>
+        <p class="geste">4 · Explorer</p>
+        <h3>Survoler le massif</h3>
+        <p>Touchez un sommet, puis « Explorer » : l&#x27;app vous emmène en vol autour de son massif et nomme tout ce que l&#x27;on découvre de là-haut.</p>
+      </div>
+      <div class="tel-col petit"><div class="tel"><video src="images/perspective-explorer.mp4" poster="images/perspective-explorer-affiche.jpg" width="600" height="1174" autoplay muted loop playsinline preload="metadata" aria-label="Vol vers la Jungfrau, au-dessus de l&#x27;Eiger et du Mönch"></video></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bande dispo-fond">
+  <div class="large dispo">
+    <div>
+      <h2>Disponibilité</h2>
+      <p>Pour iPhone, en français et en anglais. D&#x27;abord sur l&#x27;App Store suisse.</p>
+      <a class="bouton" href="mailto:contact@sommerlabs.ch?subject=Perspective%20%3A%20pr%C3%A9venez-moi%20de%20la%20sortie">Être prévenu de la sortie</a>
+      <p class="note" style="margin-top:14px">Un seul e-mail, le jour de la sortie. Le lien App Store arrivera ici.</p>
+    </div>
+    <dl class="faq">
+      <dt>Où marche-t-elle ?</dt><dd>Dans les Alpes et dans les grandes montagnes du monde.</dd>
+      <dt>Faut-il du réseau ?</dt><dd>Oui, pour charger le relief d&#x27;un nouveau lieu.</dd>
+      <dt>Un sommet mal placé ?</dt><dd>Touchez « Signaler un problème » dans l&#x27;app, ou écrivez à <a href="mailto:contact@sommerlabs.ch">contact@sommerlabs.ch</a>.</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <span>© 2026 Sommer Labs · Nicolas Sommer, entreprise individuelle, Berne</span>
+  <a href="confidentialite.html">Confidentialité</a>
+  <a href="mailto:contact@sommerlabs.ch">contact@sommerlabs.ch</a>
+</footer>
+<script>
+  // Pas de film en boucle pour qui a demandé moins d'animations
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+</script>
+</body>
 </html>
