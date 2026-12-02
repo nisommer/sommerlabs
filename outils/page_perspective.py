@@ -13,6 +13,9 @@ from urllib.parse import quote
 RACINE = Path(__file__).resolve().parent.parent
 SITE = "https://sommerlabs.ch/perspective/"
 LANGUES = {"fr": "Français", "en": "English", "de": "Deutsch"}
+# Adresse d'envoi du formulaire « Être prévenu » (un formulaire Brevo par langue). Vide : le
+# formulaire s'affiche mais dit qu'il n'est pas encore relié.
+FORMULAIRES = {"fr": "", "en": "", "de": ""}
 
 T = {
     "fr": dict(
@@ -62,7 +65,13 @@ T = {
         g4_alt="Vol vers la Jungfrau, au-dessus de l'Eiger et du Mönch",
         dispo="Disponibilité",
         dispo_texte="Pour iPhone, en français et en anglais. D'abord sur l'App Store suisse.",
-        dispo_note="Un seul e-mail, le jour de la sortie. Le lien App Store arrivera ici.",
+        dispo_note="Un seul e-mail, le jour de la sortie. Désinscription en un clic.",
+        f_label="Votre adresse e-mail",
+        f_exemple="prenom@exemple.ch",
+        f_bouton="Me prévenir",
+        f_ok="Merci ! Un e-mail vient de partir : touchez le lien qu'il contient pour confirmer votre adresse.",
+        f_erreur="L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez à contact@sommerlabs.ch.",
+        f_apercu="Aperçu : ce formulaire n'est pas encore relié au service d'envoi.",
         q1="Où marche-t-elle ?", r1="Dans les Alpes et dans les grandes montagnes du monde.",
         q2="Faut-il du réseau ?", r2="Oui, pour charger le relief d'un nouveau lieu.",
         q3="Un sommet mal placé ?", r3="Touchez « Signaler un problème » dans l'app, ou écrivez à {mail}.",
@@ -116,7 +125,13 @@ T = {
         g4_alt="Flight towards the Jungfrau, over the Eiger and the Mönch",
         dispo="Availability",
         dispo_texte="For iPhone, in English and French. First on the Swiss App Store.",
-        dispo_note="One email, on launch day. The App Store link will appear here.",
+        dispo_note="One email, on launch day. Unsubscribe in one click.",
+        f_label="Your email address",
+        f_exemple="name@example.com",
+        f_bouton="Notify me",
+        f_ok="Thank you! We've just sent you an email: tap the link inside to confirm your address.",
+        f_erreur="That didn't go through. Please try again in a moment, or write to contact@sommerlabs.ch.",
+        f_apercu="Preview: this form is not connected to the mailing service yet.",
         q1="Where does it work?", r1="In the Alps and in the world's great mountain ranges.",
         q2="Does it need a network connection?", r2="Yes, to load the terrain of a new place.",
         q3="A peak in the wrong place?", r3="Tap “Report a problem” in the app, or write to {mail}.",
@@ -170,7 +185,13 @@ T = {
         g4_alt="Flug zur Jungfrau, über Eiger und Mönch",
         dispo="Verfügbarkeit",
         dispo_texte="Für iPhone, auf Englisch und Französisch. Zuerst im Schweizer App Store.",
-        dispo_note="Eine einzige E-Mail, am Tag des Starts. Der Link zum App Store erscheint hier.",
+        dispo_note="Eine einzige E-Mail, am Tag des Starts. Abmelden mit einem Klick.",
+        f_label="Ihre E-Mail-Adresse",
+        f_exemple="name@beispiel.ch",
+        f_bouton="Benachrichtigen",
+        f_ok="Danke! Wir haben Ihnen eben eine E-Mail geschickt: Tippen Sie auf den Link darin, um Ihre Adresse zu bestätigen.",
+        f_erreur="Das hat nicht geklappt. Versuchen Sie es gleich noch einmal oder schreiben Sie an contact@sommerlabs.ch.",
+        f_apercu="Vorschau: Dieses Formular ist noch nicht mit dem Versanddienst verbunden.",
         q1="Wo funktioniert sie?", r1="In den Alpen und in den grossen Gebirgen der Welt.",
         q2="Braucht sie eine Internetverbindung?", r2="Ja, um das Gelände eines neuen Ortes zu laden.",
         q3="Ein Gipfel am falschen Ort?", r3="Tippen Sie in der App auf «Report a problem» oder schreiben Sie an {mail}.",
@@ -211,7 +232,7 @@ MODELE = """<!doctype html>
         <p class="chapeau">{chapeau}</p>
         <span class="etat"><i></i>{etat}</span>
         <div class="boutons">
-          <a class="bouton" href="{mailto}">{prevenir}</a>
+          <a class="bouton" href="#prevenir">{prevenir}</a>
           <a class="bouton clair" href="#gestes">{voir}</a>
         </div>
       </div>
@@ -334,8 +355,17 @@ MODELE = """<!doctype html>
     <div>
       <h2>{dispo}</h2>
       <p>{dispo_texte}</p>
-      <a class="bouton" href="{mailto}">{prevenir}</a>
-      <p class="note" style="margin-top:14px">{dispo_note}</p>
+      <form class="inscription" id="prevenir" method="post"{action} data-ok="{f_ok}" data-erreur="{f_erreur}" data-apercu="{f_apercu}">
+        <label for="courriel">{f_label}</label>
+        <div class="champ">
+          <input type="email" id="courriel" name="EMAIL" required autocomplete="email" inputmode="email" placeholder="{f_exemple}">
+          <button class="bouton" type="submit">{f_bouton}</button>
+        </div>
+        <input class="piege" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="{lang}">
+        <p class="note">{dispo_note} <a href="{b}confidentialite.html{confidentialite_ancre}">{confidentialite}</a></p>
+        <p class="statut" role="status" hidden></p>
+      </form>
     </div>
     <dl class="faq">
       <dt>{q1}</dt><dd>{r1}</dd>
@@ -352,6 +382,26 @@ MODELE = """<!doctype html>
   <a href="mailto:contact@sommerlabs.ch">contact@sommerlabs.ch</a>
 </footer>
 <script>
+  // « Être prévenu » : le bouton du haut descend au formulaire et place le curseur dans le champ
+  const formulaire = document.getElementById('prevenir');
+  document.querySelector('a[href="#prevenir"]').addEventListener('click', () => setTimeout(() => formulaire.elements.EMAIL.focus({{ preventScroll: true }}), 500));
+  formulaire.addEventListener('submit', async e => {{
+    e.preventDefault();
+    const statut = formulaire.querySelector('.statut'), bouton = formulaire.querySelector('button');
+    if (formulaire.elements.email_address_check.value) return;
+    statut.hidden = false;
+    if (!formulaire.getAttribute('action')) {{ statut.textContent = formulaire.dataset.apercu; return; }}
+    bouton.disabled = true;
+    try {{
+      const r = await fetch(formulaire.action, {{ method: 'POST', body: new FormData(formulaire) }});
+      if (!r.ok) throw new Error(r.status);
+      statut.textContent = formulaire.dataset.ok;
+      formulaire.classList.add('envoye');
+    }} catch (_) {{
+      statut.textContent = formulaire.dataset.erreur;
+      bouton.disabled = false;
+    }}
+  }});
   // Pas de film en boucle pour qui a demandé moins d'animations
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(v => {{ v.removeAttribute('autoplay'); v.pause(); v.controls = true; }});
 </script>
@@ -396,8 +446,9 @@ def page(lang):
         f'<a class="langue" href="{b}{chemin(l)}" hreflang="{l}" lang="{l}">{n}</a>' for l, n in LANGUES.items() if l != lang
     )
     mailto = "mailto:contact@sommerlabs.ch?subject=" + quote(T[lang]["sujet"])
+    action = f' action="{escape(FORMULAIRES[lang], quote=True)}"' if FORMULAIRES[lang] else ""
     return MODELE.format(lang=lang, b=b, site=SITE, url=SITE + chemin(lang), alternates=alternates, langues=langues,
-                         mailto=escape(mailto, quote=True), **images, **t)
+                         mailto=escape(mailto, quote=True), action=action, **images, **t)
 
 
 def main():
@@ -406,6 +457,8 @@ def main():
         sortie.parent.mkdir(parents=True, exist_ok=True)
         sortie.write_text(page(lang), encoding="utf-8")
         print(sortie.relative_to(RACINE))
+    if not all(FORMULAIRES.values()):
+        print("attention : formulaire « Être prévenu » pas encore relié (FORMULAIRES vide)")
 
 
 if __name__ == "__main__":

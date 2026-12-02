@@ -32,7 +32,7 @@
         <p class="chapeau">Halten Sie das iPhone in Richtung Berge: Perspective erkennt das Gelände und schreibt den Namen jedes Gipfels ins Kamerabild. Dann überfliegen Sie die Gipfel ringsum und verstehen die Landschaft.</p>
         <span class="etat"><i></i>Bald im App Store, zuerst in der Schweiz</span>
         <div class="boutons">
-          <a class="bouton" href="mailto:contact@sommerlabs.ch?subject=Perspective%3A%20Bitte%20beim%20Start%20benachrichtigen">Zum Start benachrichtigen</a>
+          <a class="bouton" href="#prevenir">Zum Start benachrichtigen</a>
           <a class="bouton clair" href="#gestes">Die vier Gesten ansehen</a>
         </div>
       </div>
@@ -155,8 +155,17 @@
     <div>
       <h2>Verfügbarkeit</h2>
       <p>Für iPhone, auf Englisch und Französisch. Zuerst im Schweizer App Store.</p>
-      <a class="bouton" href="mailto:contact@sommerlabs.ch?subject=Perspective%3A%20Bitte%20beim%20Start%20benachrichtigen">Zum Start benachrichtigen</a>
-      <p class="note" style="margin-top:14px">Eine einzige E-Mail, am Tag des Starts. Der Link zum App Store erscheint hier.</p>
+      <form class="inscription" id="prevenir" method="post" data-ok="Danke! Wir haben Ihnen eben eine E-Mail geschickt: Tippen Sie auf den Link darin, um Ihre Adresse zu bestätigen." data-erreur="Das hat nicht geklappt. Versuchen Sie es gleich noch einmal oder schreiben Sie an contact@sommerlabs.ch." data-apercu="Vorschau: Dieses Formular ist noch nicht mit dem Versanddienst verbunden.">
+        <label for="courriel">Ihre E-Mail-Adresse</label>
+        <div class="champ">
+          <input type="email" id="courriel" name="EMAIL" required autocomplete="email" inputmode="email" placeholder="name@beispiel.ch">
+          <button class="bouton" type="submit">Benachrichtigen</button>
+        </div>
+        <input class="piege" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="de">
+        <p class="note">Eine einzige E-Mail, am Tag des Starts. Abmelden mit einem Klick. <a href="../confidentialite.html#en">Datenschutz</a></p>
+        <p class="statut" role="status" hidden></p>
+      </form>
     </div>
     <dl class="faq">
       <dt>Wo funktioniert sie?</dt><dd>In den Alpen und in den grossen Gebirgen der Welt.</dd>
@@ -173,6 +182,26 @@
   <a href="mailto:contact@sommerlabs.ch">contact@sommerlabs.ch</a>
 </footer>
 <script>
+  // « Être prévenu » : le bouton du haut descend au formulaire et place le curseur dans le champ
+  const formulaire = document.getElementById('prevenir');
+  document.querySelector('a[href="#prevenir"]').addEventListener('click', () => setTimeout(() => formulaire.elements.EMAIL.focus({ preventScroll: true }), 500));
+  formulaire.addEventListener('submit', async e => {
+    e.preventDefault();
+    const statut = formulaire.querySelector('.statut'), bouton = formulaire.querySelector('button');
+    if (formulaire.elements.email_address_check.value) return;
+    statut.hidden = false;
+    if (!formulaire.getAttribute('action')) { statut.textContent = formulaire.dataset.apercu; return; }
+    bouton.disabled = true;
+    try {
+      const r = await fetch(formulaire.action, { method: 'POST', body: new FormData(formulaire) });
+      if (!r.ok) throw new Error(r.status);
+      statut.textContent = formulaire.dataset.ok;
+      formulaire.classList.add('envoye');
+    } catch (_) {
+      statut.textContent = formulaire.dataset.erreur;
+      bouton.disabled = false;
+    }
+  });
   // Pas de film en boucle pour qui a demandé moins d'animations
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 </script>
