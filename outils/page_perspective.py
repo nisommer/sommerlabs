@@ -231,7 +231,7 @@ T = {
         q2="Braucht sie eine Internetverbindung?", r2="Ja, um das Gelände eines neuen Ortes zu laden.",
         q3="Ein Gipfel am falschen Ort?", r3="Tippen Sie in der App auf «Report a problem» oder schreiben Sie an {mail}.",
         pied="© 2026 Sommer Labs · Nicolas Sommer, Einzelunternehmen, Bern",
-        confidentialite="Datenschutz", confidentialite_ancre="#en",
+        confidentialite="Datenschutz", confidentialite_ancre="#de",
     ),
 }
 
