@@ -129,10 +129,32 @@ h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.02em; line-height: 1.1
 .geste { font-size: 15px; font-weight: 600; color: var(--accent); margin: 0 0 6px; }
 .parcours h3 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 12px; }
 .parcours p { margin: 0 0 10px; max-width: 30em; }
-.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; max-width: 420px; padding: 0; }
-.trio figure { margin: 0; }
-.trio img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 40%; border-radius: 10px; border: 1px solid var(--bord); }
-.trio figcaption { font-size: 14px; color: var(--doux); margin-top: 4px; }
+.essai { font-size: 15px; font-weight: 600; color: var(--accent); }
+
+/* Démo « Du sol au survol » : l'écran et son curseur de hauteur, côte à côte */
+.demo { display: flex; justify-content: center; align-items: stretch; gap: 14px; }
+.demo .tel { margin: 0; flex: none; }
+.demo-ecran img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.demo-glissiere { flex: none; width: 52px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-block: 20px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; border-radius: 26px; }
+.demo-glissiere:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.demo-glissiere.actif { cursor: grabbing; }
+.demo-fin { font-size: 13px; font-weight: 600; color: var(--doux); }
+.demo-piste { position: relative; flex: 1; width: 8px; border-radius: 99px; background: var(--bord); }
+.demo-plein { position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-radius: inherit; background: var(--accent); }
+.demo-poignee { position: absolute; left: 50%; bottom: 0; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 1px solid rgba(16, 22, 28, .18); box-shadow: 0 2px 8px rgba(16, 22, 28, .3); transform: translate(-50%, 50%); transition: transform .15s; }
+.demo-glissiere.actif .demo-poignee { transform: translate(-50%, 50%) scale(1.12); }
+
+/* Écran partagé expliqué : capture avec repères numérotés, et leur légende */
+.partage-fond { background: var(--carte); border-top: 1px solid var(--bord); }
+.partage { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px 72px; align-items: center; }
+.partage .partage-tel { width: min(340px, 100%); margin: 0; }
+.repere { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--orange); color: #14202b; font-size: 15px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.reperes { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-width: 30em; }
+.reperes li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; align-items: start; font-size: 17px; }
+.reperes b { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--orange); color: #14202b; font-size: 16px; }
+
+/* Bandeau après le lien de confirmation de l'e-mail */
+.confirme { margin: 0; padding: 12px max(5vw, 16px); text-align: center; font-weight: 600; font-size: 16px; background: #e3f1e6; color: #1d4d2a; border-bottom: 1px solid #b9dcc1; }
 
 .dispo-fond { background: var(--carte); }
 .dispo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: start; }
@@ -163,6 +185,10 @@ h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.02em; line-height: 1.1
   .coupe { width: 100%; margin: 4px 0 14px; }
   .coupe text { font-size: 21px; }
   .coupe .t-vue { font-size: 17px; }
+  .partage { grid-template-columns: 1fr; }
+  .partage .partage-tel { width: min(300px, 100%); margin: 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .langues { font-size: 15px; color: var(--doux); white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .confirme { background: #183222; color: #cfe8d5; border-color: #24452f; } }
+:root[data-theme="dark"] .confirme { background: #183222; color: #cfe8d5; border-color: #24452f; }
