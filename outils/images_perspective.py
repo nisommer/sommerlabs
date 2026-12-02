@@ -13,6 +13,7 @@ from pathlib import Path
 from PIL import Image
 
 SORTIE = Path(__file__).resolve().parent.parent / "perspective" / "images"
+DEMO = ["0", "0.12", "0.25", "0.37", "0.5", "0.62", "0.75", "0.87", "1"]
 
 
 def charger(chemin, bas=0.935):
@@ -51,11 +52,11 @@ def main():
         ("cadres/{l}m-9.png", "perspective-zone", lambda p: bande(charger(p, 1.0), 0.28, 0.905), 700),
         ("h-gurten-sol-{l}.png", "perspective-camera", lambda p: charger(p), 600),
         ("h-chasseral-sol-{l}.png", "perspective-photo", lambda p: charger(p), 600),
-        ("h-gurten-survol-{l}.png", "perspective-monter", lambda p: charger(p), 600),
-        ("h-gurten-sol-{l}.png", "perspective-monter-sol", lambda p: charger(p), 300),
-        ("h-gurten-cretes-{l}.png", "perspective-monter-mi", lambda p: charger(p), 300),
-        ("h-gurten-survol-{l}.png", "perspective-monter-haut", lambda p: charger(p), 300),
+        ("p-gurten-{l}.png", "perspective-partage", lambda p: charger(p), 600),
     ]
+    # Démo « Du sol au survol » : 9 hauteurs au Gornergrat, du sol (0) au survol (1)
+    for i, t in enumerate(DEMO):
+        travaux.append((f"d-gorner-{t}-{{l}}.png", f"perspective-demo-{i}", lambda p: charger(p), 600))
     for capture, nom, f, largeur in travaux:
         chemin = c(capture.replace("{l}j", "hj" if langue == "fr" else "ej").replace("{l}m", "hm" if langue == "fr" else "em"))
         if not chemin.exists():

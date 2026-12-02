@@ -480,7 +480,8 @@ MODELE = """<!doctype html>
     let valeur = 0, charge = false, touche = false;
     const montrer = v => {{
       valeur = Math.min(1, Math.max(0, v));
-      const x = valeur * (images.length - 1), i = Math.floor(x), f = x - i;
+      // Fondu court au milieu de chaque intervalle : la plupart du temps, une seule capture nette à l'écran.
+      const x = valeur * (images.length - 1), i = Math.floor(x), f = Math.min(1, Math.max(0, (x - i - 0.3) / 0.4));
       images.forEach((im, k) => {{ im.style.opacity = k === i ? 1 : k === i + 1 ? f : 0; }});
       poignee.style.bottom = plein.style.height = (valeur * 100) + '%';
       glissiere.setAttribute('aria-valuenow', Math.round(valeur * 100));
@@ -529,15 +530,15 @@ IMAGES = {
     "img_zone": "perspective-zone.jpg",
     "img_camera": "perspective-camera.jpg",
     "img_photo": "perspective-photo.jpg",
-    "img_partage": "perspective-monter.jpg",
+    "img_partage": "perspective-partage.jpg",
     "film_explorer": "perspective-explorer.mp4",
     "img_explorer_affiche": "perspective-explorer-affiche.jpg",
 }
 
 # Démo « Du sol au survol » : captures de l'app de la plus basse à la plus haute (même cadre, même lieu).
-DEMO = ["perspective-monter-sol.jpg", "perspective-monter-mi.jpg", "perspective-monter-haut.jpg"]
+DEMO = [f"perspective-demo-{i}.jpg" for i in range(9)]
 # Repères numérotés sur l'écran partagé, en % de la largeur et de la hauteur de la capture (même ordre que p1…p6).
-REPERES = [(90, 31), (66, 11), (84, 41), (62, 91), (80, 68), (87, 84)]
+REPERES = [(88, 30), (30, 21), (63, 42), (55, 83), (80, 69), (89, 80)]
 
 
 def variante(nom, lang):
