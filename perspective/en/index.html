@@ -155,7 +155,7 @@
     <div>
       <h2>Availability</h2>
       <p>For iPhone, in English and French. First on the Swiss App Store.</p>
-      <form class="inscription" id="prevenir" method="post" data-ok="Thank you! We&#x27;ve just sent you an email: tap the link inside to confirm your address." data-erreur="That didn&#x27;t go through. Please try again in a moment, or write to contact@sommerlabs.ch." data-apercu="Preview: this form is not connected to the mailing service yet.">
+      <form class="inscription" id="prevenir" method="post" action="https://56c2ae79.sibforms.com/serve/MUIFAHlxK7_XfBM4ygWljFGoSZ1R5UrPOt29RTOyjQUc1i15QkZXUGq7GV_OP6In861BNFw92jd_EW_iUyjmt_iEovuvs2bnkogycNCc8m-pOi0Wwnxs0R_KQfxIU17-5NjksP9HkURhjTxrKFpxvztu8LG1smm4plcpFIGl6ipp8ZkPhD4j1RT_8oTdfm2gBUstLr4Xf7n4npIzhg==" data-ok="Thank you! We&#x27;ve just sent you an email: tap the link inside to confirm your address." data-erreur="That didn&#x27;t go through. Please try again in a moment, or write to contact@sommerlabs.ch." data-apercu="Preview: this form is not connected to the mailing service yet.">
         <label for="courriel">Your email address</label>
         <div class="champ">
           <input type="email" id="courriel" name="EMAIL" required autocomplete="email" inputmode="email" placeholder="name@example.com">
@@ -163,6 +163,7 @@
         </div>
         <input class="piege" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
         <p class="note">One email, on launch day. Unsubscribe in one click. <a href="../confidentialite.html#en">Privacy</a></p>
         <p class="statut" role="status" hidden></p>
       </form>
@@ -194,7 +195,8 @@
     bouton.disabled = true;
     try {
       const r = await fetch(formulaire.action, { method: 'POST', body: new FormData(formulaire) });
-      if (!r.ok) throw new Error(r.status);
+      const reponse = await r.json().catch(() => ({}));
+      if (!r.ok || reponse.success === false) throw new Error(r.status);
       statut.textContent = formulaire.dataset.ok;
       formulaire.classList.add('envoye');
     } catch (_) {

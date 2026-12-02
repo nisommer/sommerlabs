@@ -13,9 +13,14 @@ from urllib.parse import quote
 RACINE = Path(__file__).resolve().parent.parent
 SITE = "https://sommerlabs.ch/perspective/"
 LANGUES = {"fr": "Français", "en": "English", "de": "Deutsch"}
-# Adresse d'envoi du formulaire « Être prévenu » (un formulaire Brevo par langue). Vide : le
-# formulaire s'affiche mais dit qu'il n'est pas encore relié.
-FORMULAIRES = {"fr": "", "en": "", "de": ""}
+# Adresse d'envoi du formulaire « Être prévenu » : un formulaire Brevo par langue (« Perspective
+# sortie FR / EN / DE », chacun relié à la liste du même nom). Vide : le formulaire s'affiche mais
+# dit qu'il n'est pas encore relié.
+FORMULAIRES = {
+    "fr": "https://56c2ae79.sibforms.com/serve/MUIFAAg73cISZVQn2BELsp4vQBQjgZQZIU2_VbjW-u3Lgbwq5AKficlsOe6nzVCidRhp8YGiLGLuzaOGq2niCbAiDMXxyESOKM_CmA7SS59WlnrGzv4Ofcy-kxqIbyvai5VbREq5Xv65sXdDkqvWP5Qn6ea2cbrYr9Auqb8AH1H-FXl3McYMF1f20IqjOORBBUJBgXRmQayynlZXig==",
+    "en": "https://56c2ae79.sibforms.com/serve/MUIFAHlxK7_XfBM4ygWljFGoSZ1R5UrPOt29RTOyjQUc1i15QkZXUGq7GV_OP6In861BNFw92jd_EW_iUyjmt_iEovuvs2bnkogycNCc8m-pOi0Wwnxs0R_KQfxIU17-5NjksP9HkURhjTxrKFpxvztu8LG1smm4plcpFIGl6ipp8ZkPhD4j1RT_8oTdfm2gBUstLr4Xf7n4npIzhg==",
+    "de": "https://56c2ae79.sibforms.com/serve/MUIFAE4MEGaQJ_dmODpewAGksiDnFI23GEkaherAsWE2TiblYuE2btLy3UjbhLZp1WXUMgPRZ3ZjO9cyPDj0dlRvUWC4H-byOzhM4-PLVZ1FztrbVW0S1RCPrIy-T2tzzmfrYjPYNKxoDKkumiMo7M_nKtm1d2U52FdZJ9Lz617Bm86zcF_EwECmt6bMVC_9FvViR7k5nJqYe-dVpg==",
+}
 
 T = {
     "fr": dict(
@@ -363,6 +368,7 @@ MODELE = """<!doctype html>
         </div>
         <input class="piege" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="locale" value="{lang}">
+        <input type="hidden" name="html_type" value="simple">
         <p class="note">{dispo_note} <a href="{b}confidentialite.html{confidentialite_ancre}">{confidentialite}</a></p>
         <p class="statut" role="status" hidden></p>
       </form>
@@ -394,7 +400,8 @@ MODELE = """<!doctype html>
     bouton.disabled = true;
     try {{
       const r = await fetch(formulaire.action, {{ method: 'POST', body: new FormData(formulaire) }});
-      if (!r.ok) throw new Error(r.status);
+      const reponse = await r.json().catch(() => ({{}}));
+      if (!r.ok || reponse.success === false) throw new Error(r.status);
       statut.textContent = formulaire.dataset.ok;
       formulaire.classList.add('envoye');
     }} catch (_) {{
