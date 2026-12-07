@@ -49,7 +49,11 @@
     <p class="sous">Trois raisons de choisir Perspective plutôt qu’une autre app de montagne.</p>
     <div class="forces">
       <article class="force">
-        <div class="vue"><img src="images/perspective-alignement.jpg" width="900" height="612" loading="lazy" alt="Vraie photo prise avec l’iPhone : le Bietschhorn et ses voisins, chacun avec son nom posé sur son sommet par l’alignement automatique"></div>
+        <div class="vue">
+          <img src="images/perspective-alignement.jpg" width="900" height="612" loading="lazy" alt="Vraie photo prise avec l’iPhone : le Bietschhorn et ses voisins, chacun avec son nom posé sur son sommet par l’alignement automatique">
+          <img class="cretes" src="images/perspective-alignement-cretes.jpg" width="900" height="612" loading="lazy" alt="">
+          <button class="cretes-bouton" type="button" aria-pressed="false"><svg viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M1 11 6 4l3 3 4-6 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>Lignes de crête</button>
+        </div>
         <h3>Un alignement automatique de pointe</h3>
         <p>Perspective compare en continu les crêtes que filme la caméra au relief en 3D de toute la région, et place chaque nom exactement sur son sommet, même quand la boussole du téléphone se trompe. Rien à régler à la main.</p>
       </article>
@@ -231,6 +235,12 @@
   });
   // Retour du lien de confirmation de l'e-mail : bandeau « Adresse confirmée »
   if (/[?&]confirme\b/.test(location.search)) document.querySelector('.confirme').hidden = false;
+  // Bouton « Lignes de crête » : montre par-dessus la photo les crêtes du relief 3D que l'alignement a posées
+  document.querySelectorAll('.cretes-bouton').forEach(b => b.addEventListener('click', () => {
+    const oui = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', oui);
+    b.closest('.vue').classList.toggle('avec-cretes', oui);
+  }));
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Pas de film en boucle pour qui a demandé moins d'animations
   if (calme) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });

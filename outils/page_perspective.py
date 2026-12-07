@@ -40,6 +40,7 @@ T = {
         distingue_sous="Trois raisons de choisir Perspective plutôt qu'une autre app de montagne.",
         f1_titre="Un alignement automatique de pointe",
         f1="Perspective compare en continu les crêtes que filme la caméra au relief en 3D de toute la région, et place chaque nom exactement sur son sommet, même quand la boussole du téléphone se trompe. Rien à régler à la main.",
+        cretes="Lignes de crête",
         f1_alt="Vraie photo prise avec l'iPhone : le Bietschhorn et ses voisins, chacun avec son nom posé sur son sommet par l'alignement automatique",
         f2_titre="Le survol, pour gagner en perspective",
         f2="D'un geste, vous quittez le sol et survolez les sommets alentour. Le paysage devient enfin lisible : quelle crête en cache une autre, où mène chaque vallée, d'où vous regardez.",
@@ -107,6 +108,7 @@ T = {
         distingue_sous="Three reasons to choose Perspective over other mountain apps.",
         f1_titre="State-of-the-art automatic alignment",
         f1="Perspective continuously matches the ridges the camera sees against a 3D model of the whole region's terrain, and places each name exactly on its summit, even when the phone's compass is off. Nothing to adjust by hand.",
+        cretes="Ridge lines",
         f1_alt="A real iPhone photo: the Bietschhorn and its neighbours, each name placed on its summit by the automatic alignment",
         f2_titre="Take off for a new perspective",
         f2="With one gesture you leave the ground and fly over the surrounding peaks. At last the landscape makes sense: which ridge hides which, where each valley leads, where you are looking from.",
@@ -174,6 +176,7 @@ T = {
         distingue_sous="Drei Gründe, Perspective einer anderen Berg-App vorzuziehen.",
         f1_titre="Modernste automatische Ausrichtung",
         f1="Perspective vergleicht laufend die Grate im Kamerabild mit dem 3D-Gelände der ganzen Region und setzt jeden Namen genau auf seinen Gipfel, selbst wenn der Kompass des Telefons danebenliegt. Sie müssen nichts von Hand einstellen.",
+        cretes="Gratlinien",
         f1_alt="Ein echtes iPhone-Foto: das Bietschhorn und seine Nachbarn, jeder Name von der automatischen Ausrichtung auf seinen Gipfel gesetzt",
         f2_titre="Abheben für mehr Perspektive",
         f2="Mit einer Geste heben Sie ab und überfliegen die Gipfel ringsum. So verstehen Sie die Landschaft endlich: welcher Grat welchen verdeckt, wohin jedes Tal führt, von wo aus Sie schauen.",
@@ -275,7 +278,11 @@ MODELE = """<!doctype html>
     <p class="sous">{distingue_sous}</p>
     <div class="forces">
       <article class="force">
-        <div class="vue"><img src="{b}images/{img_alignement}" width="900" height="612" loading="lazy" alt="{f1_alt}"></div>
+        <div class="vue">
+          <img src="{b}images/{img_alignement}" width="900" height="612" loading="lazy" alt="{f1_alt}">
+          <img class="cretes" src="{b}images/{img_cretes}" width="900" height="612" loading="lazy" alt="">
+          <button class="cretes-bouton" type="button" aria-pressed="false"><svg viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M1 11 6 4l3 3 4-6 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>{cretes}</button>
+        </div>
         <h3>{f1_titre}</h3>
         <p>{f1}</p>
       </article>
@@ -455,6 +462,12 @@ MODELE = """<!doctype html>
   }});
   // Retour du lien de confirmation de l'e-mail : bandeau « Adresse confirmée »
   if (/[?&]confirme\\b/.test(location.search)) document.querySelector('.confirme').hidden = false;
+  // Bouton « Lignes de crête » : montre par-dessus la photo les crêtes du relief 3D que l'alignement a posées
+  document.querySelectorAll('.cretes-bouton').forEach(b => b.addEventListener('click', () => {{
+    const oui = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', oui);
+    b.closest('.vue').classList.toggle('avec-cretes', oui);
+  }}));
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Pas de film en boucle pour qui a demandé moins d'animations
   if (calme) document.querySelectorAll('video[autoplay]').forEach(v => {{ v.removeAttribute('autoplay'); v.pause(); v.controls = true; }});
@@ -514,6 +527,7 @@ MODELE = """<!doctype html>
 IMAGES = {
     "img_accueil": "perspective-accueil.jpg",
     "img_alignement": "perspective-alignement.jpg",
+    "img_cretes": "perspective-alignement-cretes.jpg",
     "img_survol": "perspective-survol-massif.jpg",
     "img_zone": "perspective-zone.jpg",
     "img_camera": "perspective-camera.jpg",
