@@ -40,7 +40,7 @@ T = {
         distingue_sous="Trois raisons de choisir Perspective plutôt qu'une autre app de montagne.",
         f1_titre="Un alignement automatique de pointe",
         f1="Perspective compare en continu les crêtes que filme la caméra au relief en 3D de toute la région, et place chaque nom exactement sur son sommet, même quand la boussole du téléphone se trompe. Rien à régler à la main.",
-        f1_alt="Depuis le Niesen : Finsteraarhorn, Mönch, Jungfrau et Aletschhorn, chacun avec son nom au-dessus du sommet",
+        f1_alt="Vraie photo prise avec l'iPhone : le Bietschhorn et ses voisins, chacun avec son nom posé sur son sommet par l'alignement automatique",
         f2_titre="Le survol, pour gagner en perspective",
         f2="D'un geste, vous quittez le sol et survolez les sommets alentour. Le paysage devient enfin lisible : quelle crête en cache une autre, où mène chaque vallée, d'où vous regardez.",
         f2_alt="Survol des Alpes : sommets et glaciers vus d'en haut, chacun avec son nom",
@@ -68,13 +68,10 @@ T = {
         g4="4 · Explorer", g4_titre="Survoler le massif",
         g4_texte="Touchez un sommet, puis « Explorer » : l'app vous emmène en vol autour de son massif. Glaciers, cols et sommets voisins apparaissent avec leur nom à mesure que vous avancez.",
         partage="Deux vues à la fois",
-        partage_sous="Dès que vous montez, l'écran se partage. En haut, ce que vous voyez ; en bas, la même scène vue d'en haut. Vous savez tout de suite quel sommet est lequel, et où il se trouve.",
-        p1="Le panorama, tel que vous le voyez depuis le sol. Il reste en haut de l'écran.",
-        p2="Le nom et l'altitude de chaque sommet, à sa place dans le panorama.",
-        p3="Un trait relie chaque nom à son sommet dans la vue d'en haut.",
-        p4="En bas, le même paysage vu d'en haut, en relief : lacs, vallées, glaciers.",
-        p5="La ligne rouge part de vous et suit la direction de votre regard, avec les distances.",
-        p6="Le curseur de hauteur : montez ou redescendez d'un geste.",
+        partage_sous="Dès que vous montez, l'écran se partage : en haut ce que vous voyez, en bas la même scène vue d'en haut.",
+        p1="En haut, le panorama tel que vous le voyez depuis le sol, avec le nom et l'altitude de chaque sommet.",
+        p2="Un trait relie chaque nom à son sommet dans la vue d'en haut.",
+        p3="En bas, le paysage vu d'en haut. La ligne rouge suit votre regard, avec les distances.",
         partage_alt="Écran partagé au Gurten : en haut le panorama des Alpes bernoises, en bas la même vue d'en haut, avec le lac de Thoune",
         g4_alt="Vol vers la Jungfrau, au-dessus de l'Eiger et du Mönch",
         dispo="Disponibilité",
@@ -110,7 +107,7 @@ T = {
         distingue_sous="Three reasons to choose Perspective over other mountain apps.",
         f1_titre="State-of-the-art automatic alignment",
         f1="Perspective continuously matches the ridges the camera sees against a 3D model of the whole region's terrain, and places each name exactly on its summit, even when the phone's compass is off. Nothing to adjust by hand.",
-        f1_alt="From the Niesen: Finsteraarhorn, Mönch, Jungfrau and Aletschhorn, each name above its summit",
+        f1_alt="A real iPhone photo: the Bietschhorn and its neighbours, each name placed on its summit by the automatic alignment",
         f2_titre="Take off for a new perspective",
         f2="With one gesture you leave the ground and fly over the surrounding peaks. At last the landscape makes sense: which ridge hides which, where each valley leads, where you are looking from.",
         f2_alt="Flying over the Alps: peaks and glaciers seen from above, each with its name",
@@ -138,13 +135,10 @@ T = {
         g4="4 · Explore", g4_titre="Fly over the massif",
         g4_texte="Tap a peak, then “Explore”: the app takes you on a flight around its massif. Glaciers, passes and neighbouring peaks appear with their names as you go.",
         partage="Two views at once",
-        partage_sous="As soon as you rise, the screen splits. At the top, what you see; below, the same scene from above. You can tell at once which peak is which, and where it stands.",
-        p1="The panorama, just as you see it from the ground. It stays at the top of the screen.",
-        p2="The name and elevation of each peak, in its place in the panorama.",
-        p3="A line links each name to its summit in the view from above.",
-        p4="Below, the same landscape from above, in relief: lakes, valleys, glaciers.",
-        p5="The red line starts from you and follows the direction you are looking in, with distances.",
-        p6="The height slider: rise or come back down with one gesture.",
+        partage_sous="As soon as you rise, the screen splits: at the top what you see, below the same scene from above.",
+        p1="At the top, the panorama as you see it from the ground, with the name and elevation of each peak.",
+        p2="A line links each name to its summit in the view from above.",
+        p3="Below, the landscape from above. The red line follows your gaze, with distances.",
         partage_alt="Split screen at the Gurten: at the top the panorama of the Bernese Alps, below the same view from above, with Lake Thun",
         g4_alt="Flight towards the Jungfrau, over the Eiger and the Mönch",
         dispo="Availability",
@@ -180,7 +174,7 @@ T = {
         distingue_sous="Drei Gründe, Perspective einer anderen Berg-App vorzuziehen.",
         f1_titre="Modernste automatische Ausrichtung",
         f1="Perspective vergleicht laufend die Grate im Kamerabild mit dem 3D-Gelände der ganzen Region und setzt jeden Namen genau auf seinen Gipfel, selbst wenn der Kompass des Telefons danebenliegt. Sie müssen nichts von Hand einstellen.",
-        f1_alt="Vom Niesen aus: Finsteraarhorn, Mönch, Jungfrau und Aletschhorn, jeder Name über seinem Gipfel",
+        f1_alt="Ein echtes iPhone-Foto: das Bietschhorn und seine Nachbarn, jeder Name von der automatischen Ausrichtung auf seinen Gipfel gesetzt",
         f2_titre="Abheben für mehr Perspektive",
         f2="Mit einer Geste heben Sie ab und überfliegen die Gipfel ringsum. So verstehen Sie die Landschaft endlich: welcher Grat welchen verdeckt, wohin jedes Tal führt, von wo aus Sie schauen.",
         f2_alt="Überflug der Alpen: Gipfel und Gletscher von oben, jeder mit seinem Namen",
@@ -208,13 +202,10 @@ T = {
         g4="4 · Erkunden", g4_titre="Das Massiv überfliegen",
         g4_texte="Tippen Sie auf einen Gipfel, dann auf «Explore»: Die App nimmt Sie mit auf einen Flug um sein Massiv. Gletscher, Pässe und benachbarte Gipfel erscheinen mit ihren Namen, während Sie fliegen.",
         partage="Zwei Ansichten zugleich",
-        partage_sous="Sobald Sie aufsteigen, teilt sich der Bildschirm. Oben, was Sie sehen; unten dieselbe Szene von oben. So sehen Sie sofort, welcher Gipfel welcher ist und wo er steht.",
-        p1="Das Panorama, so wie Sie es vom Boden aus sehen. Es bleibt oben auf dem Bildschirm.",
-        p2="Name und Höhe jedes Gipfels, an seinem Platz im Panorama.",
-        p3="Eine Linie verbindet jeden Namen mit seinem Gipfel in der Ansicht von oben.",
-        p4="Unten dieselbe Landschaft von oben, im Relief: Seen, Täler, Gletscher.",
-        p5="Die rote Linie geht von Ihnen aus und folgt Ihrer Blickrichtung, mit den Entfernungen.",
-        p6="Der Höhenregler: mit einer Geste aufsteigen oder wieder absteigen.",
+        partage_sous="Sobald Sie aufsteigen, teilt sich der Bildschirm: oben, was Sie sehen, unten dieselbe Szene von oben.",
+        p1="Oben das Panorama, so wie Sie es vom Boden aus sehen, mit Name und Höhe jedes Gipfels.",
+        p2="Eine Linie verbindet jeden Namen mit seinem Gipfel in der Ansicht von oben.",
+        p3="Unten die Landschaft von oben. Die rote Linie folgt Ihrem Blick, mit den Entfernungen.",
         partage_alt="Geteilter Bildschirm auf dem Gurten: oben das Panorama der Berner Alpen, unten dieselbe Ansicht von oben, mit dem Thunersee",
         g4_alt="Flug zur Jungfrau, über Eiger und Mönch",
         dispo="Verfügbarkeit",
@@ -403,9 +394,6 @@ MODELE = """<!doctype html>
         <li><b>1</b><span>{p1}</span></li>
         <li><b>2</b><span>{p2}</span></li>
         <li><b>3</b><span>{p3}</span></li>
-        <li><b>4</b><span>{p4}</span></li>
-        <li><b>5</b><span>{p5}</span></li>
-        <li><b>6</b><span>{p6}</span></li>
       </ol>
     </div>
   </div>
@@ -537,8 +525,8 @@ IMAGES = {
 
 # Démo « Du sol au survol » : captures de l'app de la plus basse à la plus haute (même cadre, même lieu).
 DEMO = [f"perspective-demo-{i}.jpg" for i in range(9)]
-# Repères numérotés sur l'écran partagé, en % de la largeur et de la hauteur de la capture (même ordre que p1…p6).
-REPERES = [(88, 30), (30, 21), (63, 42), (55, 83), (80, 69), (89, 80)]
+# Repères numérotés sur l'écran partagé, en % de la largeur et de la hauteur de la capture (même ordre que p1…p3).
+REPERES = [(30, 21), (63, 42), (80, 69)]
 
 
 def variante(nom, lang):
