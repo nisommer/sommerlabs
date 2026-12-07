@@ -2,7 +2,7 @@
 
 Site statique de Sommer Labs (https://sommerlabs.ch), servi par GitHub Pages depuis la racine de la branche `main`.
 
-- `index.html` : accueil, avec les apps et les appareils
+- `index.html`, `en/`, `de/` : accueil public en français, anglais et allemand (Perspective seulement ; la page des appareils reste protégée par mot de passe et n'est pas liée)
 - `perspective/` : page de l'app Perspective (images dans `perspective/images/`) et sa politique de confidentialité
 - `appareils/` : page du Compagnon de table, avec le modèle 3D en forme d'onigiri (`appareils/modeles/onigiri.glb` pour le navigateur, `onigiri.usdz` pour la réalité augmentée sur iPhone et iPad) et la vignette de l'accueil (`appareils/images/onigiri-vignette.png`)
 - `assets/model-viewer.min.js` : [model-viewer](https://modelviewer.dev) 4.3.1, servi depuis le site (licence BSD dans `assets/model-viewer-LICENSE.txt`)

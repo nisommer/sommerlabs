@@ -97,3 +97,8 @@ footer a { color: var(--doux); }
   .vitrine .ecran { max-width: 220px; margin: 0 auto; }
   .modele model-viewer { height: 340px; }
 }
+
+/* Accueil : choix de la langue */
+.langues { font-size: 15px; color: var(--doux); }
+.langues a { color: var(--doux); text-decoration: none; }
+.langues a:hover { color: var(--accent); }
