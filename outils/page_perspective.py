@@ -88,7 +88,7 @@ T = {
         q1="Où marche-t-elle ?", r1="Dans les Alpes et dans les grandes montagnes du monde.",
         q2="Faut-il du réseau ?", r2="Oui, pour charger le relief d'un nouveau lieu.",
         q3="Un sommet mal placé ?", r3="Touchez « Signaler un problème » dans l'app, ou écrivez à {mail}.",
-        pied="© 2026 Sommer Labs · Nicolas Sommer, entreprise individuelle, Berne",
+        pied="© 2026 Sommer Labs · Berne",
         confidentialite="Confidentialité", confidentialite_ancre="",
     ),
     "en": dict(
@@ -156,7 +156,7 @@ T = {
         q1="Where does it work?", r1="In the Alps and in the world's great mountain ranges.",
         q2="Does it need an internet connection?", r2="Yes, to load the terrain of a new place.",
         q3="A peak in the wrong place?", r3="Tap “Report a problem” in the app, or write to {mail}.",
-        pied="© 2026 Sommer Labs · Nicolas Sommer, sole proprietorship, Bern",
+        pied="© 2026 Sommer Labs · Bern",
         confidentialite="Privacy", confidentialite_ancre="#en",
     ),
     "de": dict(
@@ -224,7 +224,7 @@ T = {
         q1="Wo funktioniert sie?", r1="In den Alpen und in den grossen Gebirgen der Welt.",
         q2="Braucht sie eine Internetverbindung?", r2="Ja, um das Gelände eines neuen Ortes zu laden.",
         q3="Ein Gipfel am falschen Ort?", r3="Tippen Sie in der App auf «Report a problem» oder schreiben Sie an {mail}.",
-        pied="© 2026 Sommer Labs · Nicolas Sommer, Einzelunternehmen, Bern",
+        pied="© 2026 Sommer Labs · Bern",
         confidentialite="Datenschutz", confidentialite_ancre="#de",
     ),
 }
