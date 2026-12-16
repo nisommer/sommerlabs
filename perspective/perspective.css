@@ -181,6 +181,8 @@ h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.02em; line-height: 1.1
 
 .pied { border-top: 1px solid var(--bord); color: var(--doux); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 22px max(5vw, 16px) 40px; max-width: 1220px; margin: 0 auto; }
 .pied a { color: var(--doux); }
+/* Les sources des données qu’on voit sur les images de l’app : une ligne à elle, plus petite */
+.pied .sources { flex-basis: 100%; font-size: 12.5px; line-height: 1.5; }
 
 @media (max-width: 760px) {
   .hero, .parcours, .dispo, .forces, .force.zone { grid-template-columns: 1fr; }
