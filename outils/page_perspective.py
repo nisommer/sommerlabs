@@ -1,9 +1,9 @@
-"""Génère la page Perspective en français, anglais et allemand à partir d'un seul modèle.
+"""Génère la page Perspective en français, anglais, allemand et italien à partir d'un seul modèle.
 
     python3 outils/page_perspective.py
 
-Écrit perspective/index.html (fr), perspective/en/index.html et perspective/de/index.html.
-Modifier les textes ici, jamais dans les pages générées. En anglais et en allemand, une image
+Écrit perspective/index.html (fr), puis perspective/en/, perspective/de/ et perspective/it/index.html.
+Modifier les textes ici, jamais dans les pages générées. Hors du français, une image
 prend sa version « -en » (captures de l'app en anglais) quand elle existe.
 """
 from html import escape
@@ -12,7 +12,7 @@ from urllib.parse import quote
 
 RACINE = Path(__file__).resolve().parent.parent
 SITE = "https://sommerlabs.ch/perspective/"
-LANGUES = {"fr": "Français", "en": "English", "de": "Deutsch"}
+LANGUES = {"fr": "Français", "en": "English", "de": "Deutsch", "it": "Italiano"}
 # Adresse d'envoi du formulaire « Être prévenu » : un formulaire Brevo par langue (« Perspective
 # sortie FR / EN / DE », chacun relié à la liste du même nom). Vide : le formulaire s'affiche mais
 # dit qu'il n'est pas encore relié.
@@ -20,6 +20,8 @@ FORMULAIRES = {
     "fr": "https://56c2ae79.sibforms.com/serve/MUIFAAg73cISZVQn2BELsp4vQBQjgZQZIU2_VbjW-u3Lgbwq5AKficlsOe6nzVCidRhp8YGiLGLuzaOGq2niCbAiDMXxyESOKM_CmA7SS59WlnrGzv4Ofcy-kxqIbyvai5VbREq5Xv65sXdDkqvWP5Qn6ea2cbrYr9Auqb8AH1H-FXl3McYMF1f20IqjOORBBUJBgXRmQayynlZXig==",
     "en": "https://56c2ae79.sibforms.com/serve/MUIFAHlxK7_XfBM4ygWljFGoSZ1R5UrPOt29RTOyjQUc1i15QkZXUGq7GV_OP6In861BNFw92jd_EW_iUyjmt_iEovuvs2bnkogycNCc8m-pOi0Wwnxs0R_KQfxIU17-5NjksP9HkURhjTxrKFpxvztu8LG1smm4plcpFIGl6ipp8ZkPhD4j1RT_8oTdfm2gBUstLr4Xf7n4npIzhg==",
     "de": "https://56c2ae79.sibforms.com/serve/MUIFAE4MEGaQJ_dmODpewAGksiDnFI23GEkaherAsWE2TiblYuE2btLy3UjbhLZp1WXUMgPRZ3ZjO9cyPDj0dlRvUWC4H-byOzhM4-PLVZ1FztrbVW0S1RCPrIy-T2tzzmfrYjPYNKxoDKkumiMo7M_nKtm1d2U52FdZJ9Lz617Bm86zcF_EwECmt6bMVC_9FvViR7k5nJqYe-dVpg==",
+    # Pas encore de formulaire italien chez Brevo : celui de l'anglais, donc un e-mail en anglais (la page le dit).
+    "it": "https://56c2ae79.sibforms.com/serve/MUIFAHlxK7_XfBM4ygWljFGoSZ1R5UrPOt29RTOyjQUc1i15QkZXUGq7GV_OP6In861BNFw92jd_EW_iUyjmt_iEovuvs2bnkogycNCc8m-pOi0Wwnxs0R_KQfxIU17-5NjksP9HkURhjTxrKFpxvztu8LG1smm4plcpFIGl6ipp8ZkPhD4j1RT_8oTdfm2gBUstLr4Xf7n4npIzhg==",
 }
 
 T = {
@@ -67,7 +69,7 @@ T = {
         t_sol="Sol", t_haut="Survol", demo_aria="Hauteur de la vue",
         demo_alt="L'écran de Perspective au Gornergrat, de la vue depuis le sol jusqu'au survol",
         g4="4 · Explorer", g4_titre="Survoler le massif",
-        g4_texte="Touchez un sommet, puis « Explorer » : l'app vous emmène en vol autour de son massif. Glaciers, cols et sommets voisins apparaissent avec leur nom à mesure que vous avancez.",
+        g4_texte="Touchez un sommet, puis « + Voisins » : l'app vous emmène en vol autour de son massif. Glaciers, cols et sommets voisins apparaissent avec leur nom à mesure que vous avancez.",
         partage="Deux vues à la fois",
         partage_sous="Dès que vous montez, l'écran se partage : en haut ce que vous voyez, en bas la même scène vue d'en haut.",
         p1="En haut, le panorama tel que vous le voyez depuis le sol, avec le nom et l'altitude de chaque sommet.",
@@ -76,7 +78,7 @@ T = {
         partage_alt="Écran partagé au Gurten : en haut le panorama des Alpes bernoises, en bas la même vue d'en haut, avec le lac de Thoune",
         g4_alt="Vol vers la Jungfrau, au-dessus de l'Eiger et du Mönch",
         dispo="Disponibilité",
-        dispo_texte="Pour iPhone, en français et en anglais. D'abord sur l'App Store suisse.",
+        dispo_texte="Pour iPhone, en français, allemand, italien et anglais. D'abord sur l'App Store suisse.",
         dispo_note="Un seul e-mail, le jour de la sortie. Désinscription en un clic.",
         f_label="Votre adresse e-mail",
         f_exemple="prenom@exemple.ch",
@@ -135,7 +137,7 @@ T = {
         t_sol="Ground", t_haut="Overhead", demo_aria="Height of the view",
         demo_alt="Perspective at the Gornergrat, from the view on the ground up to flying overhead",
         g4="4 · Explore", g4_titre="Fly over the massif",
-        g4_texte="Tap a peak, then “Explore”: the app takes you on a flight around its massif. Glaciers, passes and neighbouring peaks appear with their names as you go.",
+        g4_texte="Tap a peak, then “+ Neighbours”: the app takes you on a flight around its massif. Glaciers, passes and neighbouring peaks appear with their names as you go.",
         partage="Two views at once",
         partage_sous="As soon as you rise, the screen splits: at the top what you see, below the same scene from above.",
         p1="At the top, the panorama as you see it from the ground, with the name and elevation of each peak.",
@@ -144,7 +146,7 @@ T = {
         partage_alt="Split screen at the Gurten: at the top the panorama of the Bernese Alps, below the same view from above, with Lake Thun",
         g4_alt="Flight towards the Jungfrau, over the Eiger and the Mönch",
         dispo="Availability",
-        dispo_texte="For iPhone, in English and French. First on the Swiss App Store.",
+        dispo_texte="For iPhone, in English, French, German and Italian. First on the Swiss App Store.",
         dispo_note="One email, on launch day. Unsubscribe in one click.",
         f_label="Your email address",
         f_exemple="name@example.com",
@@ -203,7 +205,7 @@ T = {
         t_sol="Boden", t_haut="Überflug", demo_aria="Höhe der Ansicht",
         demo_alt="Perspective auf dem Gornergrat, von der Ansicht am Boden bis zum Überflug",
         g4="4 · Erkunden", g4_titre="Das Massiv überfliegen",
-        g4_texte="Tippen Sie auf einen Gipfel, dann auf «Explore»: Die App nimmt Sie mit auf einen Flug um sein Massiv. Gletscher, Pässe und benachbarte Gipfel erscheinen mit ihren Namen, während Sie fliegen.",
+        g4_texte="Tippen Sie auf einen Gipfel, dann auf «+ Nachbarn»: Die App nimmt Sie mit auf einen Flug um sein Massiv. Gletscher, Pässe und benachbarte Gipfel erscheinen mit ihren Namen, während Sie fliegen.",
         partage="Zwei Ansichten zugleich",
         partage_sous="Sobald Sie aufsteigen, teilt sich der Bildschirm: oben, was Sie sehen, unten dieselbe Szene von oben.",
         p1="Oben das Panorama, so wie Sie es vom Boden aus sehen, mit Name und Höhe jedes Gipfels.",
@@ -212,7 +214,7 @@ T = {
         partage_alt="Geteilter Bildschirm auf dem Gurten: oben das Panorama der Berner Alpen, unten dieselbe Ansicht von oben, mit dem Thunersee",
         g4_alt="Flug zur Jungfrau, über Eiger und Mönch",
         dispo="Verfügbarkeit",
-        dispo_texte="Für iPhone, auf Englisch und Französisch. Zuerst im Schweizer App Store.",
+        dispo_texte="Für iPhone, auf Deutsch, Französisch, Italienisch und Englisch. Zuerst im Schweizer App Store.",
         dispo_note="Eine einzige E-Mail, am Tag des Starts. Abmelden mit einem Klick.",
         f_label="Ihre E-Mail-Adresse",
         f_exemple="name@beispiel.ch",
@@ -223,9 +225,77 @@ T = {
         f_apercu="Vorschau: Dieses Formular ist noch nicht mit dem Versanddienst verbunden.",
         q1="Wo funktioniert sie?", r1="In den Alpen und in den grossen Gebirgen der Welt.",
         q2="Braucht sie eine Internetverbindung?", r2="Ja, um das Gelände eines neuen Ortes zu laden.",
-        q3="Ein Gipfel am falschen Ort?", r3="Tippen Sie in der App auf «Report a problem» oder schreiben Sie an {mail}.",
+        q3="Ein Gipfel am falschen Ort?", r3="Tippen Sie in der App auf «Problem melden» oder schreiben Sie an {mail}.",
         pied="© 2026 Sommer Labs · Bern",
         confidentialite="Datenschutz", confidentialite_ancre="#de",
+    ),
+    "it": dict(
+        titre="Perspective · il nome di ogni vetta, proprio dove si trova · Sommer Labs",
+        description="Sollevi l'iPhone verso le montagne: Perspective riconosce il rilievo e mostra il nome di ogni vetta sull'immagine della fotocamera. Poi sorvoli le cime tutt'intorno.",
+        og_titre="Perspective · il nome di ogni vetta, proprio dove si trova",
+        og_description="L'app per iPhone che riconosce il rilievo e mostra i nomi delle vette sull'immagine della fotocamera. Presto sull'App Store svizzero.",
+        pour="per iPhone",
+        h1="Il nome di ogni vetta, proprio dove si trova.",
+        chapeau="Sollevi l'iPhone verso le montagne: Perspective riconosce il rilievo e mostra il nome di ogni vetta sull'immagine della fotocamera. Poi sorvoli le cime tutt'intorno per capire il paesaggio.",
+        etat="Presto sull'App Store, prima in Svizzera",
+        prevenir="Avvisami al lancio",
+        sujet="Perspective: avvisatemi al lancio",
+        voir="Scopra i quattro gesti",
+        alt_accueil="Perspective al Gornergrat: il Cervino e le vette vicine, ognuna con nome e altitudine",
+        distingue="Che cosa la distingue",
+        distingue_sous="Tre motivi per scegliere Perspective tra le app di montagna.",
+        f1_titre="Un allineamento automatico all'avanguardia",
+        f1="Perspective confronta di continuo le creste inquadrate dalla fotocamera con il rilievo in 3D di tutta la regione e mette ogni nome esattamente sulla sua vetta, anche quando la bussola del telefono sbaglia. Non c'è nulla da regolare a mano.",
+        cretes="Linee di cresta",
+        f1_alt="Una vera foto scattata con l'iPhone: il Bietschhorn e le vette vicine, ogni nome messo sulla sua vetta dall'allineamento automatico",
+        f2_titre="Il sorvolo, per cambiare prospettiva",
+        f2="Con un gesto si stacca da terra e sorvola le cime tutt'intorno. Il paesaggio diventa finalmente chiaro: quale cresta ne nasconde un'altra, dove porta ogni valle, da dove sta guardando.",
+        f2_alt="Sorvolo delle Alpi: vette e ghiacciai visti dall'alto, ognuno con il suo nome",
+        f3_titre="Quello che vede, in arancione",
+        f3="Dal punto in cui si trova, alcuni versanti sono in vista, altri restano nascosti dietro una cresta. Perspective segue la linea di vista su tutto il rilievo circostante e colora di arancione ogni versante che vede davvero. Dall'alto capisce a colpo d'occhio perché una vetta è visibile e un'altra no.",
+        f3_note="Una vista che non abbiamo trovato in nessun'altra app di montagna.",
+        f3_alt="Il Cervino visto dall'alto, dal Gornergrat: i versanti visibili da quel punto sono colorati di arancione",
+        coupe_aria="Sezione del rilievo: dal punto in cui si trova, i versanti in vista sono in arancione; la valle dietro la cresta è nascosta",
+        c_point="Lei è qui", c_face="Vetta di fronte", c_vue="in vista: arancione", c_cache="nascosto dietro la cresta", c_rasante="linea di vista radente",
+        l_vue="visibile da dove si trova", l_cache="nascosto dal rilievo",
+        rien="Nessuna pubblicità, nessun account da creare. Nulla lascia il Suo telefono senza il Suo consenso.",
+        gestes="Quattro gesti",
+        gestes_sous="In montagna, o dal divano per preparare un'escursione.",
+        g1="1 · Sollevare il telefono", g1_titre="I nomi, dal vivo sull'immagine",
+        g1_texte="Inquadri le montagne con la fotocamera: l'app riconosce il rilievo e mostra ogni nome, con l'altitudine, sopra la vetta giusta.",
+        g1_alt="Dal Gurten: le vette delle Alpi bernesi, ognuna con il suo nome sopra l'orizzonte",
+        g2="2 · Scattare una foto", g2_titre="Le Sue foto, con i nomi delle vette",
+        g2_texte="Scatti una foto o ne scelga una delle Sue gite in montagna. L'app ritrova il punto da cui è stata scattata e aggiunge i nomi delle vette: è pronta da conservare o condividere.",
+        g2_alt="Dallo Chasseral: la catena delle Alpi oltre l'Altopiano svizzero, con i nomi delle vette",
+        g3="3 · Salire", g3_titre="Da terra al sorvolo",
+        g3_texte="Trascini il cursore sul bordo dello schermo: la vista si stacca da terra e sale, fino a sorvolare il paesaggio.",
+        g3_essai="Provi Lei: trascini il cursore.",
+        t_sol="Suolo", t_haut="Sorvolo", demo_aria="Altezza della vista",
+        demo_alt="Perspective al Gornergrat, dalla vista da terra fino al sorvolo",
+        g4="4 · Esplorare", g4_titre="Sorvolare il massiccio",
+        g4_texte="Tocchi una vetta, poi «+ Vicine»: l'app La porta in volo intorno al suo massiccio. Ghiacciai, passi e vette vicine compaiono con il loro nome man mano che avanza.",
+        partage="Due viste insieme",
+        partage_sous="Appena sale, lo schermo si divide: in alto quello che vede, in basso la stessa scena vista dall'alto.",
+        p1="In alto, il panorama come lo vede da terra, con il nome e l'altitudine di ogni vetta.",
+        p2="Una linea collega ogni nome alla sua vetta nella vista dall'alto.",
+        p3="In basso, il paesaggio visto dall'alto. La linea rossa segue il Suo sguardo, con le distanze.",
+        partage_alt="Schermo diviso al Gurten: in alto il panorama delle Alpi bernesi, in basso la stessa vista dall'alto, con il lago di Thun",
+        g4_alt="Volo verso la Jungfrau, sopra l'Eiger e il Mönch",
+        dispo="Disponibilità",
+        dispo_texte="Per iPhone, in italiano, francese, tedesco e inglese. Prima sull'App Store svizzero.",
+        dispo_note="Una sola e-mail, il giorno del lancio, per ora in inglese. Disiscrizione con un clic.",
+        f_label="Il Suo indirizzo e-mail",
+        f_exemple="nome@esempio.ch",
+        f_bouton="Avvisami",
+        f_ok="Grazie! Le abbiamo appena inviato un'e-mail (in inglese): la apra e confermi il Suo indirizzo con il pulsante che contiene.",
+        confirme="Indirizzo confermato, grazie! Riceverà una sola e-mail, il giorno del lancio.",
+        f_erreur="L'invio non è riuscito. Riprovi tra un momento o scriva a contact@sommerlabs.ch.",
+        f_apercu="Anteprima: questo modulo non è ancora collegato al servizio di invio.",
+        q1="Dove funziona?", r1="Nelle Alpi e nelle grandi montagne del mondo.",
+        q2="Serve una connessione a Internet?", r2="Sì, per caricare il rilievo di un nuovo luogo.",
+        q3="Una vetta al posto sbagliato?", r3="Tocchi «Segnala un problema» nell'app o scriva a {mail}.",
+        pied="© 2026 Sommer Labs · Berna",
+        confidentialite="Privacy", confidentialite_ancre="#it",
     ),
 }
 
@@ -544,7 +614,7 @@ REPERES = [(30, 21), (63, 42), (80, 69)]
 
 
 def variante(nom, lang):
-    """En anglais et en allemand, la capture « -en » quand elle existe."""
+    """Hors du français, la capture « -en » quand elle existe."""
     if lang != "fr":
         en = nom.replace(".", "-en.", 1)
         if (RACINE / "perspective" / "images" / en).exists():
