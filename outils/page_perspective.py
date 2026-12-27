@@ -87,6 +87,7 @@ T = {
         q1="Où marche-t-elle ?", r1="Dans les Alpes et dans les grandes montagnes du monde.",
         q2="Faut-il du réseau ?", r2="Pas dans les Alpes, leur relief est déjà dans l'app. Ailleurs, oui. Avec du réseau, l'image est aussi plus détaillée.",
         q3="Un sommet mal placé ?", r3="Dans l'app, ouvrez l'aide puis « Nous écrire », ou écrivez à {mail}.",
+        src_relief="Images de l'app : relief", src_noms="noms", src_satellite="images satellite",
         pied="© 2026 Sommer Labs · Berne",
         confidentialite="Confidentialité", confidentialite_ancre="",
     ),
@@ -154,6 +155,7 @@ T = {
         q1="Where does it work?", r1="In the Alps and in the world's great mountain ranges.",
         q2="Does it need an internet connection?", r2="Not in the Alps, their terrain is already in the app. Elsewhere, yes. With a connection, the picture is also more detailed.",
         q3="A peak in the wrong place?", r3="In the app, open Help, then “Write to us”, or write to {mail}.",
+        src_relief="App pictures: relief", src_noms="names", src_satellite="satellite images",
         pied="© 2026 Sommer Labs · Bern",
         confidentialite="Privacy", confidentialite_ancre="#en",
     ),
@@ -221,6 +223,7 @@ T = {
         q1="Wo funktioniert sie?", r1="In den Alpen und in den grossen Gebirgen der Welt.",
         q2="Braucht sie eine Internetverbindung?", r2="In den Alpen nicht, ihr Gelände ist schon in der App. Anderswo ja. Mit Internet ist das Bild auch detaillierter.",
         q3="Ein Gipfel am falschen Ort?", r3="Öffnen Sie in der App die Hilfe, dann «Schreib uns», oder schreiben Sie an {mail}.",
+        src_relief="Bilder der App: Relief", src_noms="Namen", src_satellite="Satellitenbilder",
         pied="© 2026 Sommer Labs · Bern",
         confidentialite="Datenschutz", confidentialite_ancre="#de",
     ),
@@ -427,6 +430,7 @@ MODELE = """<!doctype html>
   <span>{pied}</span>
   <a href="{b}confidentialite.html{confidentialite_ancre}">{confidentialite}</a>
   <a href="mailto:contact@sommerlabs.ch">contact@sommerlabs.ch</a>
+  <span class="sources">{src_relief} © <a href="https://mapterhorn.com/attribution">Mapterhorn</a> · {src_noms} © <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0), swisstopo · {src_satellite} © <a href="https://www.swisstopo.admin.ch">swisstopo</a>, © <a href="https://geoservices.ign.fr">IGN</a>, <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017, CC BY 4.0)</span>
 </footer>
 <script>
   // « Être prévenu » : le bouton du haut descend au formulaire et place le curseur dans le champ
