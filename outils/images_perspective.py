@@ -53,7 +53,10 @@ def main():
         ("cadres/{l}m-9.png", "perspective-zone", lambda p: bande(charger(p, 1.0), 0.28, 0.905), 700),
         ("h-gurten-sol-{l}.png", "perspective-camera", lambda p: charger(p), 600),
         ("h-chasseral-sol-{l}.png", "perspective-photo", lambda p: charger(p), 600),
-        ("p-gurten-{l}.png", "perspective-partage", lambda p: charger(p), 600),
+        # La lumière de l'heure au Gornergrat (-terrainLight hour -terrainLightHour 0.10, 0.50, 0.87)
+        ("lumiere-008-{l}.png", "perspective-lumiere-matin", lambda p: charger(p), 600),
+        ("lumiere-050-{l}.png", "perspective-lumiere-midi", lambda p: charger(p), 600),
+        ("lumiere-087-{l}.png", "perspective-lumiere-soir", lambda p: charger(p), 600),
     ]
     # Démo « Du sol au survol » : 9 hauteurs au Gornergrat, du sol (0) au survol (1)
     for i, t in enumerate(DEMO):

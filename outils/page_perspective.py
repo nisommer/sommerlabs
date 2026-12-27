@@ -35,11 +35,11 @@ T = {
         prevenir="Être prévenu de la sortie",
         sujet="Perspective : prévenez-moi de la sortie",
         voir="Voir les quatre gestes",
-        alt_accueil="Écran de Perspective au Gornergrat : le Cervin et ses voisins, chacun avec son nom et son altitude",
+        alt_accueil="Écran de Perspective près de Zermatt : le Cervin et ses voisins, chacun avec son nom et son altitude",
         distingue="Ce qui la distingue",
         distingue_sous="Trois raisons de choisir Perspective plutôt qu'une autre app de montagne.",
         f1_titre="Un alignement automatique de pointe",
-        f1="Perspective compare en continu les crêtes que filme la caméra au relief en 3D de toute la région, et place chaque nom exactement sur son sommet, même quand la boussole du téléphone se trompe. Rien à régler à la main.",
+        f1="Perspective compare en continu les crêtes que filme la caméra au relief en 3D de toute la région, et place chaque nom sur son sommet, même quand la boussole du téléphone n'est pas précise. En cas de doute, l'app affiche « Incertain ».",
         cretes="Lignes de crête",
         f1_alt="Vraie photo prise avec l'iPhone : le Bietschhorn et ses voisins, chacun avec son nom posé sur son sommet par l'alignement automatique",
         f2_titre="Le survol, pour gagner en perspective",
@@ -47,8 +47,7 @@ T = {
         f2_alt="Survol des Alpes : sommets et glaciers vus d'en haut, chacun avec son nom",
         f3_titre="Ce que vous voyez, en orange",
         f3="Depuis l'endroit où vous êtes, certaines pentes sont en vue, d'autres restent cachées derrière une crête. Perspective suit la ligne de vue sur tout le relief alentour et colore en orange chaque pente que vous voyez vraiment. D'en haut, vous comprenez d'un coup pourquoi tel sommet est visible et tel autre non.",
-        f3_note="Une vue que nous n'avons trouvée dans aucune autre app de montagne.",
-        f3_alt="Le Cervin vu d'en haut depuis le Gornergrat : les pentes visibles depuis ce point sont colorées en orange",
+        f3_alt="Le Cervin vu d'en haut : les pentes visibles depuis l'endroit où l'on est sont colorées en orange",
         coupe_aria="Coupe du relief : depuis l'endroit où vous êtes, les pentes en vue sont en orange ; la vallée derrière la crête est cachée",
         c_point="Vous êtes ici", c_face="Sommet en face", c_vue="en vue : orange", c_cache="caché derrière la crête", c_rasante="ligne de vue rasante",
         l_vue="visible d'où vous êtes", l_cache="caché par le relief",
@@ -59,24 +58,24 @@ T = {
         g1_texte="Visez les montagnes avec la caméra : l'app reconnaît le relief et affiche chaque nom, avec son altitude, au-dessus du bon sommet.",
         g1_alt="Depuis le Gurten : les sommets des Alpes bernoises, chacun avec son nom au-dessus de l'horizon",
         g2="2 · Prendre une photo", g2_titre="Vos photos, avec le nom des sommets",
-        g2_texte="Prenez une photo, ou choisissez-en une de vos sorties en montagne. L'app retrouve d'où elle a été prise et y inscrit le nom des sommets. Il ne reste qu'à la garder ou à la partager.",
+        g2_texte="Prenez une photo, ou choisissez-en une de vos sorties en montagne. L'app utilise le lieu enregistré avec la photo et ajoute le nom des sommets. Il ne reste qu'à la garder ou à la partager.",
         g2_alt="Depuis le Chasseral : la chaîne des Alpes au-delà du Plateau, avec le nom des sommets",
         g3="3 · Monter", g3_titre="Du sol au survol",
         g3_texte="Faites glisser le curseur au bord de l'écran : la vue quitte le sol et s'élève, jusqu'à survoler le paysage.",
         g3_essai="Essayez vous-même : faites glisser le curseur.",
         t_sol="Sol", t_haut="Survol", demo_aria="Hauteur de la vue",
-        demo_alt="L'écran de Perspective au Gornergrat, de la vue depuis le sol jusqu'au survol",
-        g4="4 · Explorer", g4_titre="Survoler le massif",
-        g4_texte="Touchez un sommet, puis « Explorer » : l'app vous emmène en vol autour de son massif. Glaciers, cols et sommets voisins apparaissent avec leur nom à mesure que vous avancez.",
-        partage="Deux vues à la fois",
-        partage_sous="Dès que vous montez, l'écran se partage : en haut ce que vous voyez, en bas la même scène vue d'en haut.",
-        p1="En haut, le panorama tel que vous le voyez depuis le sol, avec le nom et l'altitude de chaque sommet.",
-        p2="Un trait relie chaque nom à son sommet dans la vue d'en haut.",
-        p3="En bas, le paysage vu d'en haut. La ligne rouge suit votre regard, avec les distances.",
-        partage_alt="Écran partagé au Gurten : en haut le panorama des Alpes bernoises, en bas la même vue d'en haut, avec le lac de Thoune",
+        demo_alt="L'écran de Perspective à côté du Cervin, de la vue depuis le sol jusqu'au survol",
+        g4="4 · Explorer", g4_titre="Le tour d'un sommet",
+        g4_texte="Touchez un sommet, puis « En faire le tour » : vous volez jusqu'à lui et vous tournez autour. Avec « + Voisins », le vol continue vers les sommets d'à côté. Vous pouvez partager le vol en vidéo.",
+        lumiere="Choisissez l'heure",
+        lumiere_sous="Faites glisser le soleil pour voir les ombres et les couleurs du matin, de midi ou du soir. Pendant un vol, touchez l'horloge pour voir passer toute une journée.",
+        lum1="Peu après le lever du soleil",
+        lum2="À midi et demi",
+        lum3="En fin d'après-midi",
+        lumiere_alt="Le Cervin, avec son nom",
         g4_alt="Vol vers la Jungfrau, au-dessus de l'Eiger et du Mönch",
         dispo="Disponibilité",
-        dispo_texte="Pour iPhone, en français et en anglais. D'abord sur l'App Store suisse.",
+        dispo_texte="Pour iPhone, en français, allemand, italien et anglais. D'abord sur l'App Store suisse.",
         dispo_note="Un seul e-mail, le jour de la sortie. Désinscription en un clic.",
         f_label="Votre adresse e-mail",
         f_exemple="prenom@exemple.ch",
@@ -86,8 +85,9 @@ T = {
         f_erreur="L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez à contact@sommerlabs.ch.",
         f_apercu="Aperçu : ce formulaire n'est pas encore relié au service d'envoi.",
         q1="Où marche-t-elle ?", r1="Dans les Alpes et dans les grandes montagnes du monde.",
-        q2="Faut-il du réseau ?", r2="Oui, pour charger le relief d'un nouveau lieu.",
-        q3="Un sommet mal placé ?", r3="Touchez « Signaler un problème » dans l'app, ou écrivez à {mail}.",
+        q2="Faut-il du réseau ?", r2="Pas dans les Alpes, leur relief est déjà dans l'app. Ailleurs, oui. Avec du réseau, l'image est aussi plus détaillée.",
+        q3="Un sommet mal placé ?", r3="Dans l'app, ouvrez l'aide puis « Nous écrire », ou écrivez à {mail}.",
+        src_relief="Images de l'app : relief", src_noms="noms", src_satellite="images satellite",
         pied="© 2026 Sommer Labs · Berne",
         confidentialite="Confidentialité", confidentialite_ancre="",
     ),
@@ -103,11 +103,11 @@ T = {
         prevenir="Notify me at launch",
         sujet="Perspective: please let me know when it launches",
         voir="See the four gestures",
-        alt_accueil="Perspective at the Gornergrat: the Matterhorn and its neighbours, each with its name and elevation",
+        alt_accueil="Perspective near Zermatt: the Matterhorn and its neighbours, each with its name and elevation",
         distingue="What sets it apart",
         distingue_sous="Three reasons to choose Perspective over other mountain apps.",
         f1_titre="State-of-the-art automatic alignment",
-        f1="Perspective continuously matches the ridges the camera sees against a 3D model of the whole region's terrain, and places each name exactly on its summit, even when the phone's compass is off. Nothing to adjust by hand.",
+        f1="Perspective continuously matches the ridges the camera sees against a 3D model of the whole region's terrain, and places each name on its summit, even when the phone's compass isn't accurate. If the app isn't sure, it says “Uncertain”.",
         cretes="Ridge lines",
         f1_alt="A real iPhone photo: the Bietschhorn and its neighbours, each name placed on its summit by the automatic alignment",
         f2_titre="Take off for a new perspective",
@@ -115,8 +115,7 @@ T = {
         f2_alt="Flying over the Alps: peaks and glaciers seen from above, each with its name",
         f3_titre="What you can see, in orange",
         f3="From where you stand, some slopes are in view and others are hidden behind a ridge. Perspective traces the line of sight across all the surrounding terrain and colours every slope you can actually see in orange. From above, you understand at a glance why one peak is visible and another is not.",
-        f3_note="A view we haven't found in any other mountain app.",
-        f3_alt="The Matterhorn seen from above, from the Gornergrat: the slopes visible from that point are coloured orange",
+        f3_alt="The Matterhorn seen from above: the slopes visible from where you stand are coloured orange",
         coupe_aria="Cross-section of the terrain: from where you stand, the slopes in view are orange; the valley behind the ridge is hidden",
         c_point="You are here", c_face="Peak opposite", c_vue="in view: orange", c_cache="hidden behind the ridge", c_rasante="grazing line of sight",
         l_vue="visible from where you are", l_cache="hidden by the terrain",
@@ -127,24 +126,24 @@ T = {
         g1_texte="Point the camera at the mountains: the app recognises the terrain and shows each name, with its elevation, above the right summit.",
         g1_alt="From the Gurten: the peaks of the Bernese Alps, each with its name above the horizon",
         g2="2 · Take a photo", g2_titre="Your photos, with the names of the peaks",
-        g2_texte="Take a photo, or pick one from a day in the mountains. The app works out where it was taken and adds the names of the peaks, ready to keep or share.",
+        g2_texte="Take a photo, or pick one from a day in the mountains. The app uses the location saved with the photo and adds the names of the peaks, ready to keep or share.",
         g2_alt="From the Chasseral: the chain of the Alps beyond the Swiss plateau, with the names of the peaks",
         g3="3 · Rise", g3_titre="From the ground to the sky",
         g3_texte="Drag the slider at the edge of the screen: the view lifts off the ground and climbs until you are flying over the landscape.",
         g3_essai="Try it yourself: drag the slider.",
         t_sol="Ground", t_haut="Overhead", demo_aria="Height of the view",
-        demo_alt="Perspective at the Gornergrat, from the view on the ground up to flying overhead",
-        g4="4 · Explore", g4_titre="Fly over the massif",
-        g4_texte="Tap a peak, then “Explore”: the app takes you on a flight around its massif. Glaciers, passes and neighbouring peaks appear with their names as you go.",
-        partage="Two views at once",
-        partage_sous="As soon as you rise, the screen splits: at the top what you see, below the same scene from above.",
-        p1="At the top, the panorama as you see it from the ground, with the name and elevation of each peak.",
-        p2="A line links each name to its summit in the view from above.",
-        p3="Below, the landscape from above. The red line follows your gaze, with distances.",
-        partage_alt="Split screen at the Gurten: at the top the panorama of the Bernese Alps, below the same view from above, with Lake Thun",
+        demo_alt="Perspective next to the Matterhorn, from the view on the ground up to flying overhead",
+        g4="4 · Explore", g4_titre="Fly around a summit",
+        g4_texte="Tap a peak, then “Fly around”: you fly to it and circle it. With “+ Neighbours”, you go on to the peaks next to it. You can share the flight as a video.",
+        lumiere="Choose the time of day",
+        lumiere_sous="Slide the sun to see the shadows and colours of the morning, midday or evening. During a flight, tap the clock to watch a whole day go by.",
+        lum1="Just after sunrise",
+        lum2="Half past twelve",
+        lum3="Late afternoon",
+        lumiere_alt="The Matterhorn, with its name",
         g4_alt="Flight towards the Jungfrau, over the Eiger and the Mönch",
         dispo="Availability",
-        dispo_texte="For iPhone, in English and French. First on the Swiss App Store.",
+        dispo_texte="For iPhone, in English, French, German and Italian. First on the Swiss App Store.",
         dispo_note="One email, on launch day. Unsubscribe in one click.",
         f_label="Your email address",
         f_exemple="name@example.com",
@@ -154,8 +153,9 @@ T = {
         f_erreur="That didn't go through. Please try again in a moment, or write to contact@sommerlabs.ch.",
         f_apercu="Preview: this form is not connected to the mailing service yet.",
         q1="Where does it work?", r1="In the Alps and in the world's great mountain ranges.",
-        q2="Does it need an internet connection?", r2="Yes, to load the terrain of a new place.",
-        q3="A peak in the wrong place?", r3="Tap “Report a problem” in the app, or write to {mail}.",
+        q2="Does it need an internet connection?", r2="Not in the Alps, their terrain is already in the app. Elsewhere, yes. With a connection, the picture is also more detailed.",
+        q3="A peak in the wrong place?", r3="In the app, open Help, then “Write to us”, or write to {mail}.",
+        src_relief="App pictures: relief", src_noms="names", src_satellite="satellite images",
         pied="© 2026 Sommer Labs · Bern",
         confidentialite="Privacy", confidentialite_ancre="#en",
     ),
@@ -171,11 +171,11 @@ T = {
         prevenir="Zum Start benachrichtigen",
         sujet="Perspective: Bitte beim Start benachrichtigen",
         voir="Die vier Gesten ansehen",
-        alt_accueil="Perspective auf dem Gornergrat: das Matterhorn und seine Nachbarn, jeder mit Name und Höhe",
+        alt_accueil="Perspective bei Zermatt: das Matterhorn und seine Nachbarn, jeder mit Name und Höhe",
         distingue="Was sie auszeichnet",
         distingue_sous="Drei Gründe, Perspective einer anderen Berg-App vorzuziehen.",
         f1_titre="Modernste automatische Ausrichtung",
-        f1="Perspective vergleicht laufend die Grate im Kamerabild mit dem 3D-Gelände der ganzen Region und setzt jeden Namen genau auf seinen Gipfel, selbst wenn der Kompass des Telefons danebenliegt. Sie müssen nichts von Hand einstellen.",
+        f1="Perspective vergleicht laufend die Grate im Kamerabild mit dem 3D-Gelände der ganzen Region und setzt jeden Namen auf seinen Gipfel, auch wenn der Kompass des Telefons ungenau ist. Im Zweifel zeigt die App «Unsicher» an.",
         cretes="Gratlinien",
         f1_alt="Ein echtes iPhone-Foto: das Bietschhorn und seine Nachbarn, jeder Name von der automatischen Ausrichtung auf seinen Gipfel gesetzt",
         f2_titre="Abheben für mehr Perspektive",
@@ -183,8 +183,7 @@ T = {
         f2_alt="Überflug der Alpen: Gipfel und Gletscher von oben, jeder mit seinem Namen",
         f3_titre="Was Sie sehen, in Orange",
         f3="Von Ihrem Standort aus sind manche Hänge sichtbar, andere bleiben hinter einem Grat verborgen. Perspective verfolgt die Sichtlinie über das ganze umliegende Gelände und färbt jeden Hang, den Sie tatsächlich sehen, orange ein. Von oben verstehen Sie auf einen Blick, warum ein Gipfel sichtbar ist und ein anderer nicht.",
-        f3_note="Eine Ansicht, die wir in keiner anderen Berg-App gefunden haben.",
-        f3_alt="Das Matterhorn von oben, vom Gornergrat aus: die von dort sichtbaren Hänge sind orange gefärbt",
+        f3_alt="Das Matterhorn von oben: die vom Standort aus sichtbaren Hänge sind orange gefärbt",
         coupe_aria="Geländeschnitt: von Ihrem Standort aus sind die sichtbaren Hänge orange; das Tal hinter dem Grat ist verdeckt",
         c_point="Sie sind hier", c_face="Gipfel gegenüber", c_vue="sichtbar: orange", c_cache="verdeckt hinter dem Grat", c_rasante="streifende Sichtlinie",
         l_vue="sichtbar von Ihrem Standort", l_cache="vom Gelände verdeckt",
@@ -195,24 +194,24 @@ T = {
         g1_texte="Richten Sie die Kamera auf die Berge: Die App erkennt das Gelände und zeigt jeden Namen mit seiner Höhe über dem richtigen Gipfel.",
         g1_alt="Vom Gurten aus: die Gipfel der Berner Alpen, jeder mit seinem Namen über dem Horizont",
         g2="2 · Foto aufnehmen", g2_titre="Ihre Fotos, mit den Gipfelnamen",
-        g2_texte="Nehmen Sie ein Foto auf oder wählen Sie eines von einer Bergtour. Die App findet heraus, wo es aufgenommen wurde, und fügt die Gipfelnamen hinzu: bereit zum Aufbewahren oder Teilen.",
+        g2_texte="Nehmen Sie ein Foto auf oder wählen Sie eines von einer Bergtour. Die App nutzt den Ort, der mit dem Foto gespeichert ist, und fügt die Gipfelnamen hinzu: bereit zum Aufbewahren oder Teilen.",
         g2_alt="Vom Chasseral aus: die Alpenkette jenseits des Mittellands, mit den Gipfelnamen",
         g3="3 · Aufsteigen", g3_titre="Vom Boden in die Luft",
         g3_texte="Schieben Sie den Regler am Bildschirmrand: Die Ansicht hebt vom Boden ab und steigt, bis Sie über die Landschaft fliegen.",
         g3_essai="Probieren Sie es aus: Ziehen Sie den Regler.",
         t_sol="Boden", t_haut="Überflug", demo_aria="Höhe der Ansicht",
-        demo_alt="Perspective auf dem Gornergrat, von der Ansicht am Boden bis zum Überflug",
-        g4="4 · Erkunden", g4_titre="Das Massiv überfliegen",
-        g4_texte="Tippen Sie auf einen Gipfel, dann auf «Explore»: Die App nimmt Sie mit auf einen Flug um sein Massiv. Gletscher, Pässe und benachbarte Gipfel erscheinen mit ihren Namen, während Sie fliegen.",
-        partage="Zwei Ansichten zugleich",
-        partage_sous="Sobald Sie aufsteigen, teilt sich der Bildschirm: oben, was Sie sehen, unten dieselbe Szene von oben.",
-        p1="Oben das Panorama, so wie Sie es vom Boden aus sehen, mit Name und Höhe jedes Gipfels.",
-        p2="Eine Linie verbindet jeden Namen mit seinem Gipfel in der Ansicht von oben.",
-        p3="Unten die Landschaft von oben. Die rote Linie folgt Ihrem Blick, mit den Entfernungen.",
-        partage_alt="Geteilter Bildschirm auf dem Gurten: oben das Panorama der Berner Alpen, unten dieselbe Ansicht von oben, mit dem Thunersee",
+        demo_alt="Perspective neben dem Matterhorn, von der Ansicht am Boden bis zum Überflug",
+        g4="4 · Erkunden", g4_titre="Rund um einen Gipfel",
+        g4_texte="Tippen Sie auf einen Gipfel, dann auf «Rundflug»: Sie fliegen hin und einmal um ihn herum. Mit «+ Nachbarn» geht der Flug weiter zu den Gipfeln nebenan. Den Flug können Sie als Video teilen.",
+        lumiere="Wählen Sie die Tageszeit",
+        lumiere_sous="Verschieben Sie die Sonne und sehen Sie Schatten und Farben am Morgen, am Mittag oder am Abend. Tippen Sie während eines Flugs auf die Uhr, um einen ganzen Tag vorbeiziehen zu sehen.",
+        lum1="Kurz nach Sonnenaufgang",
+        lum2="Um halb eins",
+        lum3="Am späten Nachmittag",
+        lumiere_alt="Das Matterhorn, mit seinem Namen",
         g4_alt="Flug zur Jungfrau, über Eiger und Mönch",
         dispo="Verfügbarkeit",
-        dispo_texte="Für iPhone, auf Englisch und Französisch. Zuerst im Schweizer App Store.",
+        dispo_texte="Für iPhone, auf Deutsch, Französisch, Italienisch und Englisch. Zuerst im Schweizer App Store.",
         dispo_note="Eine einzige E-Mail, am Tag des Starts. Abmelden mit einem Klick.",
         f_label="Ihre E-Mail-Adresse",
         f_exemple="name@beispiel.ch",
@@ -222,8 +221,9 @@ T = {
         f_erreur="Das hat nicht geklappt. Versuchen Sie es gleich noch einmal oder schreiben Sie an contact@sommerlabs.ch.",
         f_apercu="Vorschau: Dieses Formular ist noch nicht mit dem Versanddienst verbunden.",
         q1="Wo funktioniert sie?", r1="In den Alpen und in den grossen Gebirgen der Welt.",
-        q2="Braucht sie eine Internetverbindung?", r2="Ja, um das Gelände eines neuen Ortes zu laden.",
-        q3="Ein Gipfel am falschen Ort?", r3="Tippen Sie in der App auf «Report a problem» oder schreiben Sie an {mail}.",
+        q2="Braucht sie eine Internetverbindung?", r2="In den Alpen nicht, ihr Gelände ist schon in der App. Anderswo ja. Mit Internet ist das Bild auch detaillierter.",
+        q3="Ein Gipfel am falschen Ort?", r3="Öffnen Sie in der App die Hilfe, dann «Schreib uns», oder schreiben Sie an {mail}.",
+        src_relief="Bilder der App: Relief", src_noms="Namen", src_satellite="Satellitenbilder",
         pied="© 2026 Sommer Labs · Bern",
         confidentialite="Datenschutz", confidentialite_ancre="#de",
     ),
@@ -323,7 +323,6 @@ MODELE = """<!doctype html>
             <text class="t-doux" x="384" y="248" text-anchor="middle">{c_cache}</text>
             <text class="t-vue" transform="translate(168,114) rotate(13.4)">{c_rasante}</text>
           </svg>
-          <p class="note">{f3_note}</p>
         </div>
         <div class="vue zone-vue">
           <img src="{b}images/{img_zone}" width="700" height="951" loading="lazy" alt="{f3_alt}">
@@ -388,20 +387,14 @@ MODELE = """<!doctype html>
   </div>
 </section>
 
-<section class="bande partage-fond" id="partage">
+<section class="bande lumiere-fond" id="lumiere">
   <div class="large">
-    <h2>{partage}</h2>
-    <p class="sous">{partage_sous}</p>
-    <div class="partage">
-      <div class="tel partage-tel">
-        <img src="{b}images/{img_partage}" width="600" height="1219" loading="lazy" alt="{partage_alt}">
-{reperes}
-      </div>
-      <ol class="reperes">
-        <li><b>1</b><span>{p1}</span></li>
-        <li><b>2</b><span>{p2}</span></li>
-        <li><b>3</b><span>{p3}</span></li>
-      </ol>
+    <h2>{lumiere}</h2>
+    <p class="sous">{lumiere_sous}</p>
+    <div class="heures">
+      <figure><div class="tel"><img src="{b}images/{img_matin}" width="600" height="1219" loading="lazy" alt="{lumiere_alt}"></div><figcaption>{lum1}</figcaption></figure>
+      <figure><div class="tel"><img src="{b}images/{img_midi}" width="600" height="1219" loading="lazy" alt="{lumiere_alt}"></div><figcaption>{lum2}</figcaption></figure>
+      <figure><div class="tel"><img src="{b}images/{img_soir}" width="600" height="1219" loading="lazy" alt="{lumiere_alt}"></div><figcaption>{lum3}</figcaption></figure>
     </div>
   </div>
 </section>
@@ -437,6 +430,7 @@ MODELE = """<!doctype html>
   <span>{pied}</span>
   <a href="{b}confidentialite.html{confidentialite_ancre}">{confidentialite}</a>
   <a href="mailto:contact@sommerlabs.ch">contact@sommerlabs.ch</a>
+  <span class="sources">{src_relief} © <a href="https://mapterhorn.com/attribution">Mapterhorn</a> · {src_noms} © <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0), swisstopo · {src_satellite} © <a href="https://www.swisstopo.admin.ch">swisstopo</a>, © <a href="https://geoservices.ign.fr">IGN</a>, <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017, CC BY 4.0)</span>
 </footer>
 <script>
   // « Être prévenu » : le bouton du haut descend au formulaire et place le curseur dans le champ
@@ -532,15 +526,15 @@ IMAGES = {
     "img_zone": "perspective-zone.jpg",
     "img_camera": "perspective-camera.jpg",
     "img_photo": "perspective-photo.jpg",
-    "img_partage": "perspective-partage.jpg",
+    "img_matin": "perspective-lumiere-matin.jpg",
+    "img_midi": "perspective-lumiere-midi.jpg",
+    "img_soir": "perspective-lumiere-soir.jpg",
     "film_explorer": "perspective-explorer.mp4",
     "img_explorer_affiche": "perspective-explorer-affiche.jpg",
 }
 
 # Démo « Du sol au survol » : captures de l'app de la plus basse à la plus haute (même cadre, même lieu).
 DEMO = [f"perspective-demo-{i}.jpg" for i in range(9)]
-# Repères numérotés sur l'écran partagé, en % de la largeur et de la hauteur de la capture (même ordre que p1…p3).
-REPERES = [(30, 21), (63, 42), (80, 69)]
 
 
 def variante(nom, lang):
@@ -574,8 +568,6 @@ def page(lang):
     t["r3"] = t["r3"].replace("{mail}", mail)
     images = {cle: variante(nom, lang) for cle, nom in IMAGES.items()}
     demo = [variante(n, lang) for n in DEMO]
-    reperes = "\n".join(f'        <span class="repere" style="left:{x}%;top:{y}%" aria-hidden="true">{i}</span>'
-                        for i, (x, y) in enumerate(REPERES, 1))
     alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{chemin(l)}">' for l in LANGUES)
     langues = " · ".join(
         f'<a class="langue" href="{b}{chemin(l)}" hreflang="{l}" lang="{l}">{n}</a>' for l, n in LANGUES.items() if l != lang
@@ -584,7 +576,7 @@ def page(lang):
     action = f' action="{escape(FORMULAIRES[lang], quote=True)}"' if FORMULAIRES[lang] else ""
     return MODELE.format(lang=lang, b=b, site=SITE, url=SITE + chemin(lang), alternates=alternates, langues=langues,
                          mailto=escape(mailto, quote=True), action=action, demo_images=" ".join(demo),
-                         demo_premiere=demo[0], reperes=reperes, **images, **t)
+                         demo_premiere=demo[0], **images, **t)
 
 
 def main():
