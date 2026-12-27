@@ -91,6 +91,7 @@ T = {
         q2="Faut-il du réseau ?", r2="Oui, pour charger le relief d'un nouveau lieu.",
         q3="Un sommet mal placé ?", r3="Touchez « Signaler un problème » dans l'app, ou écrivez à {mail}.",
         pied="© 2026 Sommer Labs · Berne",
+        sources='Images de l’app : relief © <a href="https://mapterhorn.com/attribution">Mapterhorn</a> · noms © <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0), swisstopo · images satellite © <a href="https://www.swisstopo.admin.ch">swisstopo</a>, © <a href="https://geoservices.ign.fr">IGN</a>, <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017, CC BY 4.0)',
         confidentialite="Confidentialité", confidentialite_ancre="",
     ),
     "en": dict(
@@ -159,6 +160,7 @@ T = {
         q2="Does it need an internet connection?", r2="Yes, to load the terrain of a new place.",
         q3="A peak in the wrong place?", r3="Tap “Report a problem” in the app, or write to {mail}.",
         pied="© 2026 Sommer Labs · Bern",
+        sources='App pictures: relief © <a href="https://mapterhorn.com/attribution">Mapterhorn</a> · names © <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0), swisstopo · satellite images © <a href="https://www.swisstopo.admin.ch">swisstopo</a>, © <a href="https://geoservices.ign.fr">IGN</a>, <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017, CC BY 4.0)',
         confidentialite="Privacy", confidentialite_ancre="#en",
     ),
     "de": dict(
@@ -227,6 +229,7 @@ T = {
         q2="Braucht sie eine Internetverbindung?", r2="Ja, um das Gelände eines neuen Ortes zu laden.",
         q3="Ein Gipfel am falschen Ort?", r3="Tippen Sie in der App auf «Problem melden» oder schreiben Sie an {mail}.",
         pied="© 2026 Sommer Labs · Bern",
+        sources='Bilder der App: Relief © <a href="https://mapterhorn.com/attribution">Mapterhorn</a> · Namen © <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0), swisstopo · Satellitenbilder © <a href="https://www.swisstopo.admin.ch">swisstopo</a>, © <a href="https://geoservices.ign.fr">IGN</a>, <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017, CC BY 4.0)',
         confidentialite="Datenschutz", confidentialite_ancre="#de",
     ),
     "it": dict(
@@ -295,6 +298,7 @@ T = {
         q2="Serve una connessione a Internet?", r2="Sì, per caricare il rilievo di un nuovo luogo.",
         q3="Una vetta al posto sbagliato?", r3="Tocchi «Segnala un problema» nell'app o scriva a {mail}.",
         pied="© 2026 Sommer Labs · Berna",
+        sources='Immagini dell’app: rilievo © <a href="https://mapterhorn.com/attribution">Mapterhorn</a> · nomi © <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0), swisstopo · immagini satellitari © <a href="https://www.swisstopo.admin.ch">swisstopo</a>, © <a href="https://geoservices.ign.fr">IGN</a>, <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017, CC BY 4.0)',
         confidentialite="Privacy", confidentialite_ancre="#it",
     ),
 }
@@ -507,6 +511,7 @@ MODELE = """<!doctype html>
   <span>{pied}</span>
   <a href="{b}confidentialite.html{confidentialite_ancre}">{confidentialite}</a>
   <a href="mailto:contact@sommerlabs.ch">contact@sommerlabs.ch</a>
+  <span class="sources">{sources}</span>
 </footer>
 <script>
   // « Être prévenu » : le bouton du haut descend au formulaire et place le curseur dans le champ
@@ -642,6 +647,7 @@ def page(lang):
     b = "" if lang == "fr" else "../"
     mail = '<a href="mailto:contact@sommerlabs.ch">contact@sommerlabs.ch</a>'
     t["r3"] = t["r3"].replace("{mail}", mail)
+    t["sources"] = typo(T[lang]["sources"], lang)  # déjà en HTML : des liens
     images = {cle: variante(nom, lang) for cle, nom in IMAGES.items()}
     demo = [variante(n, lang) for n in DEMO]
     reperes = "\n".join(f'        <span class="repere" style="left:{x}%;top:{y}%" aria-hidden="true">{i}</span>'
