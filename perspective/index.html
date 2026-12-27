@@ -37,7 +37,7 @@
           <a class="bouton clair" href="#gestes">Voir les quatre gestes</a>
         </div>
       </div>
-      <div class="tel"><img src="images/perspective-accueil.jpg" width="600" height="1219" alt="Écran de Perspective au Gornergrat : le Cervin et ses voisins, chacun avec son nom et son altitude"></div>
+      <div class="tel"><img src="images/perspective-accueil.jpg" width="600" height="1219" alt="Écran de Perspective près de Zermatt : le Cervin et ses voisins, chacun avec son nom et son altitude"></div>
     </div>
   </section>
 </div>
@@ -55,7 +55,7 @@
           <button class="cretes-bouton" type="button" aria-pressed="false"><svg viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M1 11 6 4l3 3 4-6 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>Lignes de crête</button>
         </div>
         <h3>Un alignement automatique de pointe</h3>
-        <p>Perspective compare en continu les crêtes que filme la caméra au relief en 3D de toute la région, et place chaque nom exactement sur son sommet, même quand la boussole du téléphone se trompe. Rien à régler à la main.</p>
+        <p>Perspective compare en continu les crêtes que filme la caméra au relief en 3D de toute la région, et place chaque nom sur son sommet, même quand la boussole du téléphone n’est pas précise. En cas de doute, l’app affiche « Incertain ».</p>
       </article>
       <article class="force">
         <div class="vue"><img src="images/perspective-survol-massif.jpg" width="900" height="612" loading="lazy" alt="Survol des Alpes : sommets et glaciers vus d’en haut, chacun avec son nom"></div>
@@ -94,10 +94,9 @@
             <text class="t-doux" x="384" y="248" text-anchor="middle">caché derrière la crête</text>
             <text class="t-vue" transform="translate(168,114) rotate(13.4)">ligne de vue rasante</text>
           </svg>
-          <p class="note">Une vue que nous n’avons trouvée dans aucune autre app de montagne.</p>
         </div>
         <div class="vue zone-vue">
-          <img src="images/perspective-zone.jpg" width="700" height="951" loading="lazy" alt="Le Cervin vu d’en haut depuis le Gornergrat : les pentes visibles depuis ce point sont colorées en orange">
+          <img src="images/perspective-zone.jpg" width="700" height="951" loading="lazy" alt="Le Cervin vu d’en haut : les pentes visibles depuis l’endroit où l’on est sont colorées en orange">
           <span class="legende"><span><i></i>visible d’où vous êtes</span><span><i class="cache"></i>caché par le relief</span></span>
         </div>
       </article>
@@ -124,7 +123,7 @@
       <div>
         <p class="geste">2 · Prendre une photo</p>
         <h3>Vos photos, avec le nom des sommets</h3>
-        <p>Prenez une photo, ou choisissez-en une de vos sorties en montagne. L’app retrouve d’où elle a été prise et y inscrit le nom des sommets. Il ne reste qu’à la garder ou à la partager.</p>
+        <p>Prenez une photo, ou choisissez-en une de vos sorties en montagne. L’app utilise le lieu enregistré avec la photo et ajoute le nom des sommets. Il ne reste qu’à la garder ou à la partager.</p>
       </div>
       <div class="tel-col petit"><div class="tel"><img src="images/perspective-photo.jpg" width="600" height="1219" loading="lazy" alt="Depuis le Chasseral : la chaîne des Alpes au-delà du Plateau, avec le nom des sommets"></div></div>
     </div>
@@ -138,7 +137,7 @@
       </div>
       <div class="tel-col petit">
         <div class="demo" data-base="images/" data-images="perspective-demo-0.jpg perspective-demo-1.jpg perspective-demo-2.jpg perspective-demo-3.jpg perspective-demo-4.jpg perspective-demo-5.jpg perspective-demo-6.jpg perspective-demo-7.jpg perspective-demo-8.jpg">
-          <div class="tel demo-ecran" role="img" aria-label="L’écran de Perspective au Gornergrat, de la vue depuis le sol jusqu’au survol"><img src="images/perspective-demo-0.jpg" width="600" height="1219" alt=""></div>
+          <div class="tel demo-ecran" role="img" aria-label="L’écran de Perspective à côté du Cervin, de la vue depuis le sol jusqu’au survol"><img src="images/perspective-demo-0.jpg" width="600" height="1219" alt=""></div>
           <div class="demo-glissiere" role="slider" tabindex="0" aria-label="Hauteur de la vue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Sol" data-sol="Sol" data-haut="Survol">
             <span class="demo-fin">Survol</span>
             <span class="demo-piste"><span class="demo-plein"></span><span class="demo-poignee"></span></span>
@@ -151,30 +150,22 @@
     <div class="parcours">
       <div>
         <p class="geste">4 · Explorer</p>
-        <h3>Survoler le massif</h3>
-        <p>Touchez un sommet, puis « Explorer » : l’app vous emmène en vol autour de son massif. Glaciers, cols et sommets voisins apparaissent avec leur nom à mesure que vous avancez.</p>
+        <h3>Le tour d’un sommet</h3>
+        <p>Touchez un sommet, puis « En faire le tour » : vous volez jusqu’à lui et vous tournez autour. Avec « + Voisins », le vol continue vers les sommets d’à côté. Vous pouvez partager le vol en vidéo.</p>
       </div>
       <div class="tel-col petit"><div class="tel"><video src="images/perspective-explorer.mp4" poster="images/perspective-explorer-affiche.jpg" width="600" height="1174" autoplay muted loop playsinline preload="metadata" aria-label="Vol vers la Jungfrau, au-dessus de l’Eiger et du Mönch"></video></div></div>
     </div>
   </div>
 </section>
 
-<section class="bande partage-fond" id="partage">
+<section class="bande lumiere-fond" id="lumiere">
   <div class="large">
-    <h2>Deux vues à la fois</h2>
-    <p class="sous">Dès que vous montez, l’écran se partage : en haut ce que vous voyez, en bas la même scène vue d’en haut.</p>
-    <div class="partage">
-      <div class="tel partage-tel">
-        <img src="images/perspective-partage.jpg" width="600" height="1219" loading="lazy" alt="Écran partagé au Gurten : en haut le panorama des Alpes bernoises, en bas la même vue d’en haut, avec le lac de Thoune">
-        <span class="repere" style="left:30%;top:21%" aria-hidden="true">1</span>
-        <span class="repere" style="left:63%;top:42%" aria-hidden="true">2</span>
-        <span class="repere" style="left:80%;top:69%" aria-hidden="true">3</span>
-      </div>
-      <ol class="reperes">
-        <li><b>1</b><span>En haut, le panorama tel que vous le voyez depuis le sol, avec le nom et l’altitude de chaque sommet.</span></li>
-        <li><b>2</b><span>Un trait relie chaque nom à son sommet dans la vue d’en haut.</span></li>
-        <li><b>3</b><span>En bas, le paysage vu d’en haut. La ligne rouge suit votre regard, avec les distances.</span></li>
-      </ol>
+    <h2>Choisissez l’heure</h2>
+    <p class="sous">Faites glisser le soleil pour voir les ombres et les couleurs du matin, de midi ou du soir. Pendant un vol, touchez l’horloge pour voir passer toute une journée.</p>
+    <div class="heures">
+      <figure><div class="tel"><img src="images/perspective-lumiere-matin.jpg" width="600" height="1219" loading="lazy" alt="Le Cervin, avec son nom"></div><figcaption>Peu après le lever du soleil</figcaption></figure>
+      <figure><div class="tel"><img src="images/perspective-lumiere-midi.jpg" width="600" height="1219" loading="lazy" alt="Le Cervin, avec son nom"></div><figcaption>À midi et demi</figcaption></figure>
+      <figure><div class="tel"><img src="images/perspective-lumiere-soir.jpg" width="600" height="1219" loading="lazy" alt="Le Cervin, avec son nom"></div><figcaption>En fin d’après-midi</figcaption></figure>
     </div>
   </div>
 </section>
@@ -183,7 +174,7 @@
   <div class="large dispo">
     <div>
       <h2>Disponibilité</h2>
-      <p>Pour iPhone, en français et en anglais. D’abord sur l’App Store suisse.</p>
+      <p>Pour iPhone, en français, allemand, italien et anglais. D’abord sur l’App Store suisse.</p>
       <form class="inscription" id="prevenir" method="post" action="https://56c2ae79.sibforms.com/serve/MUIFAAg73cISZVQn2BELsp4vQBQjgZQZIU2_VbjW-u3Lgbwq5AKficlsOe6nzVCidRhp8YGiLGLuzaOGq2niCbAiDMXxyESOKM_CmA7SS59WlnrGzv4Ofcy-kxqIbyvai5VbREq5Xv65sXdDkqvWP5Qn6ea2cbrYr9Auqb8AH1H-FXl3McYMF1f20IqjOORBBUJBgXRmQayynlZXig==" data-ok="Merci ! Un e-mail vient de partir : ouvrez-le et confirmez votre adresse avec le bouton qu’il contient." data-erreur="L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez à contact@sommerlabs.ch." data-apercu="Aperçu : ce formulaire n’est pas encore relié au service d’envoi.">
         <label for="courriel">Votre adresse e-mail</label>
         <div class="champ">
@@ -199,8 +190,8 @@
     </div>
     <dl class="faq">
       <dt>Où marche-t-elle ?</dt><dd>Dans les Alpes et dans les grandes montagnes du monde.</dd>
-      <dt>Faut-il du réseau ?</dt><dd>Oui, pour charger le relief d’un nouveau lieu.</dd>
-      <dt>Un sommet mal placé ?</dt><dd>Touchez « Signaler un problème » dans l’app, ou écrivez à <a href="mailto:contact@sommerlabs.ch">contact@sommerlabs.ch</a>.</dd>
+      <dt>Faut-il du réseau ?</dt><dd>Pas dans les Alpes, leur relief est déjà dans l’app. Ailleurs, oui. Avec du réseau, l’image est aussi plus détaillée.</dd>
+      <dt>Un sommet mal placé ?</dt><dd>Dans l’app, ouvrez l’aide puis « Nous écrire », ou écrivez à <a href="mailto:contact@sommerlabs.ch">contact@sommerlabs.ch</a>.</dd>
     </dl>
   </div>
 </section>
@@ -210,7 +201,6 @@
   <span>© 2026 Sommer Labs · Berne</span>
   <a href="confidentialite.html">Confidentialité</a>
   <a href="mailto:contact@sommerlabs.ch">contact@sommerlabs.ch</a>
-  <span class="sources">Images de l’app : relief © <a href="https://mapterhorn.com/attribution">Mapterhorn</a> · noms © <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0), swisstopo · images satellite © <a href="https://www.swisstopo.admin.ch">swisstopo</a>, © <a href="https://geoservices.ign.fr">IGN</a>, <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017, CC BY 4.0)</span>
 </footer>
 <script>
   // « Être prévenu » : le bouton du haut descend au formulaire et place le curseur dans le champ
