@@ -46,11 +46,12 @@ def main():
     c = lambda nom: src / nom.format(l=langue)
     travaux = [
         # (capture, fichier, transformation, largeur)
-        ("h-gornergrat-sol-{l}.png", "perspective-accueil", lambda p: charger(p), 600),
+        ("d-gorner-0-{l}.png", "perspective-accueil", lambda p: charger(p), 600),
         ("h-niesen-sol-{l}.png", "perspective-alignement", lambda p: proportion(charger(p), 0.4, 1206 / 820), 900),
         # Survol au-dessus de l'Oberland bernois depuis le Gurten, sans zone orange ni cercles (choisi le 2/12)
-        ("s1-gurten-b20-{l}.png", "perspective-survol-massif", lambda p: charger(p).crop((0, 575, 1206, 1395)), 900),
-        ("cadres/{l}m-9.png", "perspective-zone", lambda p: bande(charger(p, 1.0), 0.28, 0.905), 700),
+        ("s1-gurten-b20-{l}.png", "perspective-survol-massif", lambda p: charger(p).crop((0, 460, 1206, 1280)), 900),
+        # Le Cervin vu du ciel, zone orange allumée (-lieu gornergrat -t 0.62 -showVisibleArea true -showVisibleAreaAway true)
+        ("zone-{l}.png", "perspective-zone", lambda p: bande(charger(p, 1.0), 0.22, 0.845), 700),
         ("h-gurten-sol-{l}.png", "perspective-camera", lambda p: charger(p), 600),
         ("h-chasseral-sol-{l}.png", "perspective-photo", lambda p: charger(p), 600),
         # La lumière de l'heure au Gornergrat (-terrainLight hour -terrainLightHour 0.10, 0.50, 0.87)

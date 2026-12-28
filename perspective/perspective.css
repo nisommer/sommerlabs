@@ -109,7 +109,7 @@ h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.02em; line-height: 1.1
 .zone-texte p { max-width: 34em; }
 .force .zone-vue { aspect-ratio: auto; min-height: 100%; }
 .force .zone-vue img { position: absolute; inset: 0; }
-.legende { position: absolute; left: 14px; top: 14px; display: grid; gap: 6px; background: rgba(255, 255, 255, .94); color: #14202b; font-size: 13px; font-weight: 600; border-radius: 12px; padding: 8px 12px; }
+.legende { position: absolute; left: 14px; bottom: 14px; display: grid; gap: 6px; background: rgba(255, 255, 255, .94); color: #14202b; font-size: 13px; font-weight: 600; border-radius: 12px; padding: 8px 12px; }
 .legende span { display: flex; align-items: center; gap: 8px; }
 .legende i { width: 14px; height: 14px; border-radius: 4px; background: #d9973f; border: 1px solid #a86a22; }
 .legende i.cache { background: #c9ccd0; border-color: #9aa3ab; }
